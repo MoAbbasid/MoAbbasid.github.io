@@ -1,0 +1,18 @@
+<dl class="facts">
+  <div class="facts__row">
+    <dt>Stack</dt>
+    <dd><ul class="chips">{% assign items = include.stack | split: ", " %}{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul></dd>
+  </div>
+  {% if include.data %}<div class="facts__row">
+    <dt>Data</dt>
+    <dd>{{ include.data }}</dd>
+  </div>{% endif %}
+  <div class="facts__row">
+    <dt>Code</dt>
+    <dd>{% if include.code %}<a href="https://github.com/{{ include.code }}">github.com/{{ include.code }}</a>{% else %}Available on request{% endif %}</dd>
+  </div>
+  {% if include.more %}<div class="facts__row">
+    <dt>More</dt>
+    <dd><a href="{{ include.more }}">{{ include.more_label }}</a></dd>
+  </div>{% endif %}
+</dl>

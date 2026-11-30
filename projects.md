@@ -2,75 +2,125 @@
 layout: page
 permalink: /projects/index.html
 title: Projects
+description: "Computer vision projects with demos: metric distances from a single photo, visual document QA, dashcam cone mapping, and Malaysian election analytics."
+lede: Each project has a short demo. Click a video to play it, and click again to stop.
 ---
-
-# Projects
 
 {% include click-gif-assets.html %}
 
-## Malaysia Seat Analytics
+<nav class="jump" aria-label="Projects on this page">
+  <a href="#measure-from-one-photo">Measure from One Photo</a>
+  <a href="#visual-document-qa">Visual Document QA</a>
+  <a href="#roadwork-cone-mapping">RoadWork Cone Mapping</a>
+  <a href="#malaysia-seat-analytics">Malaysia Seat Analytics</a>
+</nav>
 
-{% include click-gif.html video="/assets/malaysia-seat-analytics-demo.mp4" poster="/assets/malaysia-seat-analytics-poster.jpg" alt="Walkthrough of the Malaysia Seat Analytics dashboard" w="880" h="519" %}
+<section class="project" id="measure-from-one-photo" markdown="1">
 
-Streamlit dashboard joining open socio-economic data with GE-14 and GE-15 election results across all 222 Malaysian parliamentary constituencies.
+## Measure from One Photo {#measure-from-one-photo-title}
 
-**Stack:** Python, pandas, Plotly, Streamlit. Open data from DOSM and ElectionData.MY.
+Give it one ordinary photo. It returns a metric depth map, a rotatable 3D point cloud, the distance to every car, person and cyclist, and the real distance between any two points you click. No calibration or camera details needed: the model predicts the focal length from the image.
 
-**Highlights: what the data shows**
+{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" eager="true" duration="1:28" %}
 
-* The median seat has a median household income of RM 5,350 a month. Seat medians range from RM 2,851 (Kota Marudu, Sabah) to RM 15,867 (Segambut, Kuala Lumpur).
-* 117 of 222 seats (52.7%) changed winning coalition between GE-14 and GE-15.
-* Income and poverty are strongly negatively correlated at seat level (r = -0.64).
+{% include project-meta.html stack="Python, PyTorch, UniDepthV2-L, YOLO26l-seg, OpenCV, Plotly, Gradio" data="KITTI 3D object benchmark, with Velodyne LiDAR as ground truth" %}
 
-**Code available on request.**
+### Results
 
-## RoadWork Cone Mapping
+On 3,669 held-out KITTI frames, scored once against LiDAR:
 
-{% include click-gif.html video="/assets/roadwork-cone-mapping-demo.mp4" poster="/assets/roadwork-cone-mapping-poster.jpg" alt="Walkthrough of RoadWork Cone Mapping: detected cones with relative gaps, then a Los Angeles route map" w="720" h="422" %}
-
-Cone detection on dashcam frames from the CMU ROADWork dataset, with relative gaps between neighbouring cones and a GPS route map of cone counts along a Los Angeles street.
-
-**Stack:** Python, Ultralytics YOLO26, OpenCV, Folium. Data: CMU ROADWork (ODC-Attribution).
-
-**Highlights: results**
-
-* YOLO26s fine-tuned for 50 epochs reaches mAP50 0.747 (precision 0.804, recall 0.717) on the 5,396 cone instances in the validation set.
-* Gaps between neighbouring cones are scaled from cone height, assuming a 28 in cone, so they are relative rather than calibrated distances.
-* On a 30-frame stretch of Los Angeles, 63 cones were detected and mapped in capture order along the GPS route.
-
-**Details:** [Interactive route maps](/projects/roadwork-cone-mapping/)
-
-**Code:** [github.com/MoAbbasid/roadwork-cone-mapping](https://github.com/MoAbbasid/roadwork-cone-mapping)
-
-## Visual Document QA
-
-{% include click-gif.html video="/assets/visual-doc-qa-demo-v2.mp4" poster="/assets/visual-doc-qa-poster-v2.jpg" alt="Asking questions about WHO situation reports and an IMF report, each answer shown with its cited page and the value highlighted" w="960" h="567" %}
-
-Point it at a folder of PDFs and ask a question: you get the answer, the page it came from, and the answer value highlighted on that page. Retrieval works on page images, so tables and charts are found as they appear on the page. Everything runs locally on two free Kaggle T4 GPUs, with no API key.
-
-**Stack:** Python, Docling, PyMuPDF, EVIE-4.5B (page-image retrieval), Qwen3-VL-8B (reader), Gradio. Data: WHO Malaysia COVID-19 situation reports, ViDoRe V3.
-
-**Highlights: results** (test questions held out and scored once)
-
-* On the ViDoRe V3 benchmark (human-written reference answers), 58% of answers are judged correct on HR (223 questions) and 62.5% on Finance-EN (216 questions). For context, the ViDoRe V3 paper reports 61–66% (HR) and 59.5–67.3% (Finance-EN) for Qwen3-VL-235B, GPT-5.2 and Gemini 3 Pro.
-* 76% exact numeric match on 50 questions about 31 WHO situation reports (155 pages of narrative and tables).
-* Page retrieval scores nDCG@10 68.0 (HR) and 72.1 (Finance-EN), reproducing EVIE's published result within a point.
-
-**Code:** [github.com/MoAbbasid/visual-doc-qa](https://github.com/MoAbbasid/visual-doc-qa)
-
-## Measure from One Photo
-
-{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" %}
-
-Give it one ordinary photo. It returns a metric depth map, a 3D point cloud you can rotate, the distance to every car, person and cyclist, and the real distance between any two points you click. It needs no calibration and no camera details, because the model predicts the focal length from the image.
-
-**Stack:** Python, PyTorch, UniDepthV2-L (metric depth and 3D points), Ultralytics YOLO26l-seg (instance masks), OpenCV, Plotly, Gradio. Data: KITTI 3D object benchmark with Velodyne LiDAR ground truth.
-
-**Highlights: results** (3,669 held-out KITTI frames, scored once against LiDAR)
-
-* The distance to each detected object is within 6.4% of the LiDAR distance on average (median 4.5%, mean error 1.8 m). 81.5% of objects are within 10%.
-* It finds 84.5% of the 19,067 labelled vehicles, pedestrians and cyclists, and 89% of the cars.
-* The distance between two objects has a median error of 8.0%.
+* Distance to each detected object is within 6.4% of LiDAR on average (median 4.5%, mean error 1.8 m); 81.5% of objects are within 10%.
+* Finds 84.5% of the 19,067 labelled vehicles, pedestrians and cyclists, and 89% of cars.
+* Distance between two objects has a median error of 8.0%.
 * KITTI was not in the depth model's training data. Every setting was chosen on 100 separate development frames before the final run.
 
-**Code available on request.**
+</section>
+
+<section class="project" id="visual-document-qa" markdown="1">
+
+## Visual Document QA {#visual-document-qa-title}
+
+Point it at a folder of PDFs and ask a question. You get the answer, the page it came from, and the answer highlighted on that page. Retrieval works on page images, so tables and charts are found as they appear. Runs locally on two free Kaggle T4 GPUs, with no API key.
+
+{% include click-gif.html video="/assets/visual-doc-qa-demo-v2.mp4" poster="/assets/visual-doc-qa-poster-v2.jpg" alt="Asking questions about WHO situation reports and an IMF report, each answer shown with its cited page and the value highlighted" w="960" h="567" duration="1:34" %}
+
+{% include project-meta.html stack="Python, Docling, PyMuPDF, EVIE-4.5B retriever, Qwen3-VL-8B reader, Gradio" data="WHO Malaysia COVID-19 situation reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
+
+### Results
+
+Test questions held out and scored once:
+
+* ViDoRe V3 (human-written reference answers): 58% correct on HR (223 questions) and 62.5% on Finance-EN (216). The ViDoRe V3 paper reports 61–66% (HR) and 59.5–67.3% (Finance-EN) for Qwen3-VL-235B, GPT-5.2 and Gemini 3 Pro.
+* 76% exact numeric match on 50 questions over 31 WHO situation reports (155 pages of narrative and tables).
+* Page retrieval nDCG@10 of 68.0 (HR) and 72.1 (Finance-EN), reproducing EVIE's published result within a point.
+
+</section>
+
+<section class="project" id="roadwork-cone-mapping" markdown="1">
+
+## RoadWork Cone Mapping {#roadwork-cone-mapping-title}
+
+Detects traffic cones on dashcam frames from the CMU ROADWork dataset, estimates relative gaps between neighbouring cones, and maps cone counts along a GPS route in Los Angeles.
+
+{% include click-gif.html video="/assets/roadwork-cone-mapping-demo.mp4" poster="/assets/roadwork-cone-mapping-poster.jpg" alt="Walkthrough of RoadWork Cone Mapping: detected cones with relative gaps, then a Los Angeles route map" w="720" h="422" duration="0:25" %}
+
+{% include project-meta.html stack="Python, Ultralytics YOLO26, OpenCV, Folium" data="CMU ROADWork (ODC-Attribution)" code="MoAbbasid/roadwork-cone-mapping" more="/projects/roadwork-cone-mapping/" more_label="Interactive route maps" %}
+
+### Results
+
+* YOLO26s fine-tuned for 50 epochs reaches mAP50 0.747 (precision 0.804, recall 0.717) on 5,396 validation cones.
+* Gaps are scaled from cone height assuming a 28 in cone, so they are relative, not calibrated distances.
+* On a 30-frame stretch of Los Angeles, 63 cones were detected and mapped in capture order.
+
+</section>
+
+<section class="project" id="malaysia-seat-analytics" markdown="1">
+
+## Malaysia Seat Analytics {#malaysia-seat-analytics-title}
+
+A Streamlit dashboard joining open socio-economic data with GE-14 and GE-15 election results across all 222 Malaysian parliamentary constituencies.
+
+{% include click-gif.html video="/assets/malaysia-seat-analytics-demo.mp4" poster="/assets/malaysia-seat-analytics-poster.jpg" alt="Walkthrough of the Malaysia Seat Analytics dashboard" w="880" h="519" duration="0:50" %}
+
+{% include project-meta.html stack="Python, pandas, Plotly, Streamlit" data="DOSM and ElectionData.MY open data" %}
+
+### What the data shows
+
+* The median seat has a median household income of RM 5,350 a month, ranging from RM 2,851 (Kota Marudu, Sabah) to RM 15,867 (Segambut, Kuala Lumpur).
+* 117 of 222 seats (52.7%) changed winning coalition between GE-14 and GE-15.
+* Income and poverty are strongly negatively correlated at seat level (r = −0.64).
+
+</section>
+
+<script>
+(function () {
+  var nav = document.querySelector('.jump');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+  var visible = {}, current = null;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update() {
+    var next = null;
+    for (var i = 0; i < ids.length; i++) { if (visible[ids[i]]) { next = ids[i]; break; } }
+    if (!next || next === current) return;   // only touch the DOM when the project changes
+    current = next;
+    links.forEach(function (a, i) {
+      if (ids[i] === current) {
+        a.setAttribute('aria-current', 'location');
+        // scroll only the link row sideways (phones), never the page
+        if (nav.scrollWidth > nav.clientWidth) {
+          nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    update();
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>

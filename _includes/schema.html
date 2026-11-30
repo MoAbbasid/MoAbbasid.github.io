@@ -1,0 +1,62 @@
+{%- comment -%}
+  Structured data (JSON-LD). Tells search engines and AI assistants who the
+  site is about and how the pages relate. Every page gets the Person and
+  WebSite nodes; posts add a BlogPosting and the homepage adds the paper.
+  Check it at https://search.google.com/test/rich-results after deploying.
+{%- endcomment -%}
+{%- assign person_id = site.url | append: '/#person' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.owner.name | jsonify }},
+      "jobTitle": "Graduate Research Assistant",
+      "description": {{ site.description | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "image": {{ site.url | append: '/images/' | append: site.owner.avatar | jsonify }},
+      "email": {{ 'mailto:' | append: site.owner.email | jsonify }},
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Multimedia University",
+        "url": "https://www.mmu.edu.my"
+      },
+      "knowsAbout": ["Computer vision", "Object detection", "Vision-language models", "Few-shot learning", "Infrastructure inspection"],
+      "sameAs": [
+        {{ 'https://github.com/' | append: site.owner.github | jsonify }},
+        {{ 'https://www.linkedin.com/in/' | append: site.owner.linkedin | jsonify }},
+        {{ 'https://medium.com/@' | append: site.owner.medium_username | jsonify }}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ site.url | append: '/#website' | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    }
+    {%- if page.layout == 'post' %},
+    {
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "url": {{ site.url | append: page.url | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@id": {{ site.url | append: '/#website' | jsonify }} }
+    }
+    {%- endif %}
+    {%- if page.url == '/' %},
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "Deep Learning Based Utility Pole Safety Assessment from Visual Data",
+      "url": "https://joiv.org/index.php/joiv/article/view/3039",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@type": "Periodical", "name": "JOIV: International Journal on Informatics Visualization" }
+    }
+    {%- endif %}
+  ]
+}
+</script>
