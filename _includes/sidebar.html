@@ -1,0 +1,32 @@
+<aside class="side" aria-label="About {{ site.owner.name }}">
+  <figure class="portrait" aria-hidden="true">
+    <img src="/images/{{ site.owner.avatar }}" alt="" width="168" height="168">
+    <span class="bbox"><span class="bbox__label">researcher <span class="bbox__score">0.97</span></span></span>
+  </figure>
+  <div class="side__text">
+    <p class="side__role">{{ site.owner.role }}</p>
+    {% if site.owner.status %}<p class="side__status">{{ site.owner.status }}</p>{% endif %}
+    <ul class="contact">
+      {% include contact-links.html %}
+    </ul>
+  </div>
+</aside>
+{% if page.url == '/' %}<script>
+(function () {
+  // The confidence score settles from 0.00 to 0.97 while the box draws (home page only)
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el = document.querySelector('.bbox__score'); if (!el) return;
+  var target = 0.97, start = null, delay = 150, dur = 750;
+  el.textContent = '0.00';
+  function tick(t) {
+    if (start === null) start = t;
+    var p = Math.min(1, Math.max(0, (t - start - delay) / dur));
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (target * eased).toFixed(2);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  // safety net: if animation frames are paused or unavailable, still end on the real value
+  setTimeout(function () { el.textContent = target.toFixed(2); }, delay + dur + 150);
+})();
+</script>{% endif %}

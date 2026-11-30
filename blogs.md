@@ -1,31 +1,12 @@
 ---
 layout: page
 permalink: /blogs/index.html
-title: Blogs
-author_profile: true
+title: Writing
+lede: Notes and longer write-ups. Most are cross-posted on Medium.
 ---
-### Blog Posts
 
-<ul>
+<ul class="index-list">
 {% for post in site.posts %}
-  <li><a href="{{ post.url }}">{{ post.title }}</a></li>
+  <li><a href="{{ post.url }}">{{ post.title }}</a><span>{{ post.date | date: "%-d %B %Y" }}</span></li>
 {% endfor %}
 </ul>
-
-
-
-
-
-
-
-
-
-{% if site.disqus.shortname %}
-## Leave a Message
-
-<br>
-
-{% include disqus.html %}
-
-<br>
-{% endif %}

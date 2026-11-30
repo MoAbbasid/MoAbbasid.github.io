@@ -1,0 +1,130 @@
+# Site notes
+
+How this site is put together, why it looks the way it does, and how to pick the work up again.
+Written after the November 2026 redesign. Live at https://moabbasid.github.io (GitHub Pages builds `main`).
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `_config.yml` | Name, role, contact handles, nav links, optional `cv:` and `status:` lines |
+| `_layouts/default.html` | Every page: header, left sidebar, main column, footer |
+| `_layouts/page.html`, `post.html` | Page title + content; posts add a date and a back link |
+| `_includes/head.html` | Title, description, share tags, favicon, fonts, CSS, image focus-in script |
+| `_includes/schema.html` | JSON-LD structured data (Person, WebSite, BlogPosting, the paper) |
+| `_includes/navigation.html` | Top bar, nav, light/dark toggle |
+| `_includes/sidebar.html` | Photo with the detection box, role, contact links, score count-up |
+| `_includes/contact-links.html` | Email / GitHub / LinkedIn / Medium (+ CV) links, used by sidebar and phone footer |
+| `_includes/project-meta.html` | The Stack / Data / Code / More table under each project |
+| `_includes/click-gif.html` + `click-gif-assets.html` | Click-to-play demo videos and their script |
+| `assets/css/site.css` | The only stylesheet. Colour tokens at the top |
+| `index.md` | Home: bio, project rows with thumbnails, publications, interests, writing |
+| `projects.md` | All projects, pinned jump links and the scroll tracker script |
+| `projects/roadwork-cone-mapping.md` | Detail page with the two embedded route maps (`assets/maps/`) |
+| `blogs.md`, `_posts/` | Writing list and posts. `blogs/LlamaIndex.html` redirects an old URL |
+| `404.md` | "No page detected here" page |
+| `assets/thumbs/` | Home thumbnails: `<project>.jpg` (before) and `<project>-after.jpg` (shown on hover) |
+| `images/` | Photo, favicons, link-preview card (`og-card.jpg`) |
+| `tools/` | Scripts that regenerate the photo, icons, card and thumbnails (not published) |
+| `robots.txt` | Allows crawling, points to the sitemap |
+
+## Design decisions
+
+**Layout.** Desktop is anchored to the left edge, not centred: name in capitals top left, the photo column
+hugging the left side, content beside it. This was the owner's preference from the original theme. Below
+54rem (about 860px) it becomes one centred column; the photo block shows on the home page only, and a
+row of contact links appears in the footer of other pages.
+
+**One name.** The name appears once per screen, in the top bar. The home page heading is "About me".
+
+**Type and colour.** Hanken Grotesk for everything; JetBrains Mono only inside the green labels. White
+page in light mode, near-black in dark mode, following the visitor's system setting until they use the
+toggle (remembered per device). One accent: detection-box green `#19c26b`; links use darker/lighter
+greens chosen for 7:1+ contrast in each theme.
+
+**The computer-vision motif.** One idea, reused quietly:
+- the photo sits in a green bounding box labelled `researcher 0.97`; on the home page the box draws in and
+  the score counts up from 0.00 once (static under reduced motion);
+- project thumbnails carry a green result label (`6.4% vs LiDAR`, `mAP50 0.747` ...);
+- hovering a project row swaps its thumbnail from input to output (photo to depth map, question to cited
+  page, dashcam frame to GPS map, table to heatmap) and draws a green box around it;
+- pictures load slightly blurred and sharpen once, like a lens focusing;
+- keyboard focus shows four green corner brackets; text selection is green;
+- a thin green crosshair cursor over images only;
+- demo videos show `demo 1:28`, then `loading frames…`, then `stop`;
+- the 404 page is an empty dashed box labelled `page 0.00`.
+
+**Photo.** Cut out with macOS Vision and placed on a teal-grey backdrop with slight punch, a soft shadow
+and a faint warm glow ("option D"). The same image feeds the favicon and the link-preview card so the
+person looks the same everywhere.
+
+**Tried and dropped (and why).**
+- Segmentation mask on photo hover: reacted but led nowhere, and diluted the box moment.
+- Crosshair cursor across the whole page: hides the link and text cursors people rely on.
+- Scroll progress bar: pages are short; pinned project links on Projects do the job better.
+- Different photos for light and dark themes: the favicon and share card can only use one image.
+- Warm backdrops (terracotta etc.): nice alone, but fought the green box.
+- The `design-taste-frontend` skill's layout rules (one section per screen, full hero, stock photos):
+  written for company sites and would undo the sidebar layout. Its checks were useful (see Performance).
+
+## Adding things
+
+**A project.**
+1. Put the demo video and a poster frame in `assets/` (poster at most ~1344px wide, JPEG quality ~80).
+2. Add a `<section class="project" id="...">` to `projects.md` following the existing ones: heading with
+   `{#id-title}`, one paragraph, the `click-gif.html` include (with `duration="m:ss"`), the
+   `project-meta.html` include, then a short results list. Add it to the `.jump` links at the top.
+3. Add before/after frames to `tools/make_thumbs.py`, run it, then add the row to `index.md`.
+   The first poster on the Projects page uses `eager="true"`; the rest stay lazy.
+
+**A post.** Add `_posts/YYYY-MM-DD-slug.md` with `title`, `date`, `description`, `layout: post`.
+
+**CV link or status line.** Uncomment `cv:` (PDF in `/file/`) or `status:` under `owner:` in `_config.yml`.
+
+## SEO
+
+Titles: home = name + `headline:`; posts = post title; other pages = page + name. Each page should have a
+`description:` under 160 characters (home is set in `index.md`). Pages can set `image:` and `image_alt:`
+for their own share picture; otherwise `images/og-card.jpg` is used. Structured data lives in
+`_includes/schema.html`; check it with Google's Rich Results Test after deploys. The map pages are
+`noindex` and kept out of the sitemap.
+
+## Performance
+
+Checked with the `design-taste-frontend` skill's `perf.mjs`: no layout shift (0.001), home ~170 KB,
+Projects ~566 KB, no blocking scripts. Keep thumbnails at 320px and the photo at 320px. The pinned
+project links are a single line at every width on purpose: when they wrapped, the font swap made the page
+jump.
+
+## Local preview
+
+macOS ships Ruby 2.6, which current Jekyll does not support, so the redesign used pinned versions
+installed to the user gem folder (removed afterwards to save space). To set it up again:
+
+```bash
+gem install --user-install --no-document ffi:1.15.5 i18n:1.8.11 public_suffix:4.0.7 addressable:2.8.1 rouge:3.30.0 kramdown:2.4.0 kramdown-parser-gfm webrick jekyll:3.10.0
+```
+
+Build without Bundler and without plugins (they are only needed on GitHub Pages), then serve the folder:
+
+```bash
+printf 'url: ""\nplugins: []\n' > /tmp/local.yml
+JEKYLL_NO_BUNDLER_REQUIRE=true ~/.gem/ruby/2.6.0/bin/jekyll build --config _config.yml,/tmp/local.yml -d /tmp/site
+python3 -m http.server 4123 --directory /tmp/site
+```
+
+Locally, post URLs without `.html` (like `/llamaindex-agent`) return 404 because the simple server does
+not add the extension; GitHub Pages does. A newer Ruby (`brew install ruby`) with `bundle exec jekyll serve`
+avoids these workarounds.
+
+## Regenerating images
+
+- `python3 tools/make_photo.py` rebuilds the photo, favicons and share card from the original photo in git
+  history (commit `0667357`). Needs macOS 14+, Pillow, and Edge or Chrome for the card.
+- `python3 tools/make_thumbs.py` rebuilds every home thumbnail from the demo videos. Needs ffmpeg and Pillow.
+
+## Open ideas
+
+- Add the CV PDF and a status line (hooks already in place).
+- Google Scholar or ORCID link next to publications.
+- Fill or drop Awards/Hobbies (removed for now; recoverable from git history).
