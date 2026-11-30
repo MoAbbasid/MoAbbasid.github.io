@@ -50,11 +50,45 @@
     {%- endif %}
     {%- if page.url == '/' %},
     {
+      "@type": "ProfilePage",
+      "@id": {{ site.url | append: '/#profile' | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@id": {{ site.url | append: '/#website' | jsonify }} }
+    },
+    {
       "@type": "ScholarlyArticle",
       "headline": "Deep Learning Based Utility Pole Safety Assessment from Visual Data",
       "url": "https://joiv.org/index.php/joiv/article/view/3039",
       "author": { "@id": {{ person_id | jsonify }} },
       "isPartOf": { "@type": "Periodical", "name": "JOIV: International Journal on Informatics Visualization" }
+    }
+    {%- endif %}
+    {%- assign clean_url = page.url | remove: 'index.html' %}
+    {%- if clean_url == '/projects/' %},
+    {
+      "@type": "ItemList",
+      "name": "Projects",
+      "itemListElement": [
+        {%- for p in site.data.projects %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "item": {
+            "@type": {% if p.code %}"SoftwareSourceCode"{% else %}"CreativeWork"{% endif %},
+            "name": {{ p.name | jsonify }},
+            "description": {{ p.description | jsonify }},
+            {%- if p.page %}{% assign p_url = site.url | append: p.page %}{% else %}{% assign p_url = site.url | append: '/projects/#' | append: p.id %}{% endif %}
+            "url": {{ p_url | jsonify }},
+            {%- if p.code %}
+            "codeRepository": {{ p.code | jsonify }},
+            {%- endif %}
+            "author": { "@id": {{ person_id | jsonify }} }
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
     }
     {%- endif %}
   ]

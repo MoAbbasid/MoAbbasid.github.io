@@ -11,7 +11,8 @@ Written after the November 2026 redesign. Live at https://moabbasid.github.io (G
 | `_layouts/default.html` | Every page: header, left sidebar, main column, footer |
 | `_layouts/page.html`, `post.html` | Page title + content; posts add a date and a back link |
 | `_includes/head.html` | Title, description, share tags, favicon, fonts, CSS, image focus-in script |
-| `_includes/schema.html` | JSON-LD structured data (Person, WebSite, BlogPosting, the paper) |
+| `_includes/schema.html` | JSON-LD structured data (Person, WebSite, ProfilePage, BlogPosting, the paper, the project list) |
+| `_data/projects.yml` | Project names and one-line descriptions used in the structured data on /projects/ |
 | `_includes/navigation.html` | Top bar, nav, light/dark toggle |
 | `_includes/sidebar.html` | Photo with the detection box, role, contact links, score count-up |
 | `_includes/contact-links.html` | Email / GitHub / LinkedIn / Medium (+ CV) links, used by sidebar and phone footer |
@@ -75,7 +76,11 @@ person looks the same everywhere.
    `{#id-title}`, one paragraph, the `click-gif.html` include (with `duration="m:ss"`), the
    `project-meta.html` include, then a short results list. Add it to the `.jump` links at the top.
 3. Add before/after frames to `tools/make_thumbs.py`, run it, then add the row to `index.md`.
-   The first poster on the Projects page uses `eager="true"`; the rest stay lazy.
+   The first poster on the Projects page uses `eager="true"`; the rest stay lazy. Give the new "before"
+   thumbnail a short `alt` that says what the picture shows; the hover image keeps `alt=""`.
+4. Add the project to `_data/projects.yml` (name, one-line description, code link if public).
+   Descriptions say what it does and its headline result, never how it is built: method write-ups
+   are for blog posts.
 
 **A post.** Add `_posts/YYYY-MM-DD-slug.md` with `title`, `date`, `description`, `layout: post`.
 
@@ -126,5 +131,7 @@ avoids these workarounds.
 ## Open ideas
 
 - Add the CV PDF and a status line (hooks already in place).
+- Publication year/volume for the paper in `schema.html` (the journal site blocked automated lookup).
+- Projects page title stays generic on purpose until projects are split into sections.
 - Google Scholar or ORCID link next to publications.
 - Fill or drop Awards/Hobbies (removed for now; recoverable from git history).

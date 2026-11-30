@@ -1,0 +1,18 @@
+# Projects described in the structured data on /projects/ (see _includes/schema.html).
+# Keep descriptions to what the project does and its headline result, not how it is built:
+# method write-ups belong in blog posts.
+- id: measure-from-one-photo
+  name: Measure from One Photo
+  description: Metric depth, a 3D point cloud and real-world distances from one ordinary photo, within 6.4% of LiDAR on average on held-out KITTI frames.
+- id: visual-document-qa
+  name: Visual Document QA
+  description: Ask questions of a folder of PDFs and get the answer with the page it came from and the value highlighted on that page.
+  code: https://github.com/MoAbbasid/visual-doc-qa
+- id: roadwork-cone-mapping
+  name: RoadWork Cone Mapping
+  description: Traffic cones detected on dashcam frames and mapped along a GPS route, reaching mAP50 0.747 on the ROADWork validation set.
+  code: https://github.com/MoAbbasid/roadwork-cone-mapping
+  page: /projects/roadwork-cone-mapping/
+- id: malaysia-seat-analytics
+  name: Malaysia Seat Analytics
+  description: A dashboard joining open socio-economic data with GE-14 and GE-15 results across all 222 Malaysian parliamentary seats.

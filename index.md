@@ -11,25 +11,25 @@ I'm a graduate research assistant doing a Master's in Information Technology at 
 <ul class="work">
   <li>
     <a class="work__item" href="/projects/#measure-from-one-photo">
-      <span class="work__thumb"><img src="/assets/thumbs/measure-one-photo.jpg" alt="" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/measure-one-photo-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">6.4% vs LiDAR</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/measure-one-photo.jpg" alt="Street photo with detected people and measured distances between them" width="320" height="192" loading="eager"><img class="work__after" src="/assets/thumbs/measure-one-photo-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">6.4% vs LiDAR</span></span>
       <span class="work__text"><span class="work__title">Measure from One Photo</span><span class="work__desc">Metric distances and a 3D point cloud from a single photo</span></span>
     </a>
   </li>
   <li>
     <a class="work__item" href="/projects/#visual-document-qa">
-      <span class="work__thumb"><img src="/assets/thumbs/visual-doc-qa.jpg" alt="" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/visual-doc-qa-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">58% ViDoRe HR</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/visual-doc-qa.jpg" alt="A question about COVID-19 case numbers typed into the document question-answering app" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/visual-doc-qa-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">58% ViDoRe HR</span></span>
       <span class="work__text"><span class="work__title">Visual Document QA</span><span class="work__desc">Ask questions of PDFs, answers cited to the page</span></span>
     </a>
   </li>
   <li>
     <a class="work__item" href="/projects/#roadwork-cone-mapping">
-      <span class="work__thumb"><img src="/assets/thumbs/roadwork-cone-mapping.jpg" alt="" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/roadwork-cone-mapping-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">mAP50 0.747</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/roadwork-cone-mapping.jpg" alt="Dashcam frame with detected traffic cones and the gap between two of them" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/roadwork-cone-mapping-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">mAP50 0.747</span></span>
       <span class="work__text"><span class="work__title">RoadWork Cone Mapping</span><span class="work__desc">Dashcam cone detection, mapped along a GPS route</span></span>
     </a>
   </li>
   <li>
     <a class="work__item" href="/projects/#malaysia-seat-analytics">
-      <span class="work__thumb"><img src="/assets/thumbs/malaysia-seat-analytics.jpg" alt="" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/malaysia-seat-analytics-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">222 seats</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/malaysia-seat-analytics.jpg" alt="Table of Malaysian parliamentary seats with population and income figures" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/malaysia-seat-analytics-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">222 seats</span></span>
       <span class="work__text"><span class="work__title">Malaysia Seat Analytics</span><span class="work__desc">Socio-economic data joined with GE-14 and GE-15 results</span></span>
     </a>
   </li>
