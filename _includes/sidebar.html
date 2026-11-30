@@ -1,7 +1,7 @@
 <aside class="side" aria-label="About {{ site.owner.name }}">
-  <figure class="portrait" aria-hidden="true">
-    <img src="/images/{{ site.owner.avatar }}" alt="" width="168" height="168">
-    <span class="bbox"><span class="bbox__label">researcher <span class="bbox__score">0.97</span></span></span>
+  <figure class="portrait">
+    <img src="/images/{{ site.owner.avatar }}" alt="{{ site.owner.name }}" width="168" height="168">
+    <span class="bbox" aria-hidden="true"><span class="bbox__label">researcher <span class="bbox__score">0.97</span></span></span>
   </figure>
   <div class="side__text">
     <p class="side__role">{{ site.owner.role }}</p>
