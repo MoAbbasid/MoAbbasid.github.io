@@ -54,6 +54,8 @@ greens chosen for 7:1+ contrast in each theme.
 - a thin green crosshair cursor over images only;
 - demo videos show `demo 1:28`, then `loading frames…`, then `stop`;
 - the 404 page is an empty dashed box labelled `page 0.00`.
+- on desktop the scrollbar is a green bar on a dotted track (Firefox: plain thin green; phones: native).
+  A dashed detection-box bar was tried and looked fussy at that size.
 
 **Photo.** Cut out with macOS Vision and placed on a teal-grey backdrop with slight punch, a soft shadow
 and a faint warm glow ("option D"). The same image feeds the favicon and the link-preview card so the
