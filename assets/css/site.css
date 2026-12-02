@@ -5,6 +5,7 @@
   --ink: #14171a;
   --muted: #474e57;
   --rule: #d5d9de;
+  --dot: #b9c2c9;
   --chip: #eaedeb;
   --box: #19c26b;      /* detection-box green: the one accent */
   --link: #075c32;     /* darker box green, passes AA on paper */
@@ -22,6 +23,7 @@
   --ink: #f2f4f5;
   --muted: #b6bdc4;
   --rule: #363c42;
+  --dot: #4a5158;
   --chip: #23282d;
   --link: #6be6a6;
   color-scheme: dark;
@@ -32,6 +34,7 @@
     --ink: #f2f4f5;
     --muted: #b6bdc4;
     --rule: #363c42;
+    --dot: #4a5158;
     --chip: #23282d;
     --link: #6be6a6;
     color-scheme: dark;
@@ -80,6 +83,22 @@ a:focus-visible, .theme-toggle:focus-visible {
 .theme-toggle:focus-visible { padding: 0; margin: 0; border-radius: 50%; }
 
 ::selection { background: var(--box); color: #06210f; }
+/* Scrollbar: a green bar riding a dotted track (desktop Chrome, Edge, Safari) */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track {
+  background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, transparent 1.6px) center top / 12px 10px repeat-y;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--box) padding-box;
+  border: 4px solid transparent;
+  border-radius: 12px;
+}
+::-webkit-scrollbar-thumb:hover { border-width: 3px; }
+/* Firefox can't draw the dotted track: a thin green bar instead */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--box) transparent; }
+}
+
 
 /* Annotation-tool crosshair over images: thumbnails, demos and the portrait */
 .work__thumb, .click-gif, .portrait {
