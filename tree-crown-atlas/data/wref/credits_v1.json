@@ -1,0 +1,23 @@
+{
+ "attribution": "Imagery and canopy height model: National Ecological Observatory Network (NEON), operated by Battelle and funded by the U.S. National Science Foundation. Wind River Experimental Forest (WREF) site.",
+ "products": [
+  {
+   "name": "High-resolution orthorectified camera imagery mosaic",
+   "product_id": "DP3.30010.001",
+   "release": "PROVISIONAL",
+   "month": "2025-07",
+   "doi": null
+  },
+  {
+   "name": "Ecosystem structure (canopy height model)",
+   "product_id": "DP3.30015.001",
+   "release": "PROVISIONAL",
+   "month": "2025-07",
+   "doi": null
+  }
+ ],
+ "licence_name": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "changes": "Changes made: one 1 km imagery tile reprojected to Web Mercator and compressed into WEBP map tiles; tree crowns and their height and size derived from the imagery and canopy height model.",
+ "no_endorsement": "NEON does not endorse this map or the work behind it."
+}

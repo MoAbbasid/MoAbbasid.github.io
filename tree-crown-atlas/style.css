@@ -1,0 +1,133 @@
+:root {
+  --ink: #1f2a24;          /* spruce ink */
+  --ink-soft: #55625a;
+  --paper: #f6f8f5;        /* birch bark, cool */
+  --rule: #d5ddd6;
+  --focus: #2f6fd6;
+  /* crown height ramp (magma-like, reads on green canopy) */
+  --h5: #2d1e3e; --h15: #8c2f5a; --h22: #e0603a; --h30: #f8d26a; --h45: #fff4d4; --none: #9aa39d;
+  /* hectare ramp (pale to deep teal, distinct from the height ramp) */
+  --k1: #fff7d1; --k2: #a7d9a0; --k3: #3aa38b; --k4: #155f74;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: ui-serif, "Iowan Old Style", "Charter", Georgia, serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+#map { position: fixed; inset: 0; background: #3c4a3f; }
+
+#panel {
+  position: absolute; top: 16px; left: 16px; width: 320px; max-height: calc(100% - 32px); overflow: auto;
+  background: var(--paper); border-radius: 8px; padding: 18px 20px 14px;
+  box-shadow: 0 1px 2px rgba(20, 30, 24, .25), 0 10px 28px rgba(20, 30, 24, .22);
+  animation: panel-in .5s ease-out both;
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(-6px); } }
+.head { display: flex; align-items: flex-start; gap: .5rem; }
+h1 { flex: 1; font-size: 1.5rem; line-height: 1.12; font-weight: 600; margin: 0 0 .55rem; letter-spacing: -.012em; text-wrap: balance; }
+h1 .sub { display: block; font-size: 1.05rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); margin-top: .3rem; }
+.collapse { flex: none; width: 32px; height: 32px; margin: -4px -8px 0 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft); cursor: pointer; display: grid; place-items: center; }
+.collapse:hover { background: var(--rule); }
+.chev { width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(2px) rotate(-135deg); transition: transform .2s; }
+#panel.collapsed .chev { transform: translateY(-2px) rotate(45deg); }
+#panel.collapsed #panel-body { display: none; }
+#panel.collapsed h1 { margin-bottom: 0; }
+
+/* Forest switch: one row of plain text buttons; the forest in view is marked with a rule below it. */
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .9rem; margin: -.1rem 0 .9rem; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); }
+.sites button { display: flex; flex-direction: column; align-items: flex-start; padding: .2rem 0 .25rem; border: 0;
+  border-bottom: 2px solid transparent; background: none; cursor: pointer; color: var(--ink); text-align: left; }
+.sites .name { font: 600 .9rem/1.25 ui-serif, Georgia, serif; }
+.sites .state { font: .72rem/1.3 var(--sans); color: var(--ink-soft); }
+.sites button:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+.sites button[aria-pressed="true"] { border-bottom-color: var(--h22); }
+.sites .all .name { font-weight: 400; }
+
+/* Forest names on the map, at country scale only */
+.site-label { display: flex; flex-direction: column; align-items: flex-start; padding: .25rem .5rem; border: 0; border-radius: 4px;
+  background: rgba(246, 248, 245, .92); color: var(--ink); cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); text-align: left; }
+.site-label .name { font: 600 .85rem/1.2 ui-serif, Georgia, serif; white-space: nowrap; }
+.site-label .state { font: .7rem/1.25 var(--sans); color: var(--ink-soft); }
+#map.near .site-label { display: none; }
+
+details h3 { font: 600 .82rem/1.4 var(--sans); color: var(--ink); margin: .7rem 0 0; }
+
+.lede { font-size: .98rem; line-height: 1.5; margin: 0 0 1rem; color: var(--ink-soft); }
+
+.stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .3rem 1rem;
+  margin: 0 0 1rem; padding: .7rem 0; border-block: 1px solid var(--rule); }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { font: .74rem/1.3 var(--sans); color: var(--ink-soft); }
+.stats dd { margin: 0; font-size: 1.3rem; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.stats dd small { font-size: .8rem; font-weight: 400; color: var(--ink-soft); }
+
+.status { font: .85rem/1.4 var(--sans); background: #fff4d6; border-left: 3px solid #c98a00; padding: .4rem .6rem; margin: 0 0 1rem; }
+
+.layers { border: 0; padding: 0; margin: 0 0 .9rem; font: .9rem/1.4 var(--sans); }
+.layers legend { padding: 0; font: 600 .9rem/1.4 ui-serif, Georgia, serif; margin-bottom: .3rem; }
+.check { display: flex; align-items: center; gap: .45rem; min-height: 30px; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--h15); }
+.pick { display: flex; align-items: center; gap: .6rem; margin: .25rem 0 0 1.55rem; color: var(--ink-soft); }
+.pick select { flex: 1; min-width: 0; font: .88rem var(--sans); color: var(--ink); background: #fff;
+  border: 1px solid var(--rule); border-radius: 5px; padding: .3rem .4rem; }
+.pick select:disabled { opacity: .5; }
+
+.legend { margin: 0 0 1rem; }
+.legend[hidden] { display: none; }
+.legend figcaption { font-size: .9rem; font-weight: 600; margin-bottom: .35rem; }
+.ramp { height: 12px; border-radius: 2px; }
+.ramp-height { background: linear-gradient(90deg, var(--h5) 0%, var(--h15) 25%, var(--h22) 42.5%, var(--h30) 62.5%, var(--h45) 100%); }
+/* tick labels at their place on the 5-45 m ramp */
+.ticks-height { position: relative; height: 1.25rem; }
+.ticks-height span { position: absolute; transform: translateX(-50%); }
+.ticks-height span:nth-child(1) { left: 0; transform: none; }
+.ticks-height span:nth-child(2) { left: 25%; }
+.ticks-height span:nth-child(3) { left: 42.5%; }
+.ticks-height span:nth-child(4) { left: 62.5%; }
+.ticks-height span:nth-child(5) { right: 0; transform: none; }
+.ramp-hectare { background: linear-gradient(90deg, var(--k1), var(--k2) 33%, var(--k3) 67%, var(--k4)); }
+.ticks { display: flex; justify-content: space-between; font: .78rem/1.6 var(--sans);
+  color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.note { font: .78rem/1.4 var(--sans); color: var(--ink-soft); margin: .2rem 0 0; }
+
+details { border-top: 1px solid var(--rule); padding: .55rem 0 .2rem; font: .82rem/1.5 var(--sans); color: var(--ink-soft); }
+summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details p, details ul, details ol { margin: .45rem 0; }
+details ul, details ol { padding-left: 1.2rem; }
+details li { margin: .2rem 0; }
+a { color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Popups */
+.maplibregl-popup-content { font-family: var(--sans); padding: 11px 15px 13px; border-radius: 8px; min-width: 180px;
+  box-shadow: 0 6px 20px rgba(20, 30, 24, .25); }
+.pop h2 { font: 600 .78rem/1.3 var(--sans); color: var(--ink-soft); margin: 0 0 .1rem; }
+.pop .big { font: 600 1.8rem/1.1 ui-serif, Georgia, serif; color: var(--ink); margin: 0 0 .45rem; font-variant-numeric: tabular-nums; }
+.pop .big small { font-size: .9rem; font-weight: 400; color: var(--ink-soft); }
+.pop dl { display: grid; grid-template-columns: auto auto; gap: .12rem 1rem; margin: 0; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.pop dt { color: var(--ink-soft); }
+.pop dd { margin: 0; text-align: right; }
+
+@media (max-width: 640px) {
+  #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 50%;
+    border-radius: 12px 12px 0 0; padding: 12px 16px calc(10px + env(safe-area-inset-bottom)); animation-name: sheet-in; }
+  @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
+  h1 { font-size: 1.2rem; }
+  h1 .sub { font-size: .9rem; margin-top: .15rem; }
+  .lede { font-size: .9rem; margin-bottom: .7rem; }
+  .stats dd { font-size: 1.1rem; }
+  .maplibregl-ctrl-bottom-right { bottom: var(--sheet-h, 0px); }
+  .sites { display: flex; overflow-x: auto; gap: 1rem; margin-bottom: .6rem; padding-bottom: .3rem; scrollbar-width: none; }
+  .sites button { flex: none; }
+  .sites .state, .site-label .state { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.sites[hidden] { display: none; }
+
+/* Forest switch: a short fade instead of a flight */
+#map { transition: opacity 0.18s ease; }
+#map.switching { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #map { transition: none; } }

@@ -10,8 +10,14 @@ I'm a graduate research assistant doing a Master's in Information Technology at 
 
 <ul class="work">
   <li>
+    <a class="work__item" href="/projects/#tree-crown-atlas">
+      <span class="work__thumb"><img src="/assets/thumbs/tree-crown-atlas.jpg" alt="Aerial image of a forest canopy" width="320" height="192" loading="eager"><img class="work__after" src="/assets/thumbs/tree-crown-atlas-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">F1 0.768</span></span>
+      <span class="work__text"><span class="work__title">TreeCrownAtlas</span><span class="work__desc">Each tree in two forests, found and measured from the air</span></span>
+    </a>
+  </li>
+  <li>
     <a class="work__item" href="/projects/#measure-from-one-photo">
-      <span class="work__thumb"><img src="/assets/thumbs/measure-one-photo.jpg" alt="Street photo with detected people and measured distances between them" width="320" height="192" loading="eager"><img class="work__after" src="/assets/thumbs/measure-one-photo-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">6.4% vs LiDAR</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/measure-one-photo.jpg" alt="Street photo with detected people and measured distances between them" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/measure-one-photo-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">6.4% vs LiDAR</span></span>
       <span class="work__text"><span class="work__title">Measure from One Photo</span><span class="work__desc">Metric distances and a 3D point cloud from a single photo</span></span>
     </a>
   </li>

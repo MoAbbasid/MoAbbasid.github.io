@@ -1,0 +1,10 @@
+{
+ "trees": 25692,
+ "area_km2": 1.0,
+ "height_median_m": 40.7,
+ "height_p90_m": 49.7,
+ "trees_per_ha_median": 252,
+ "crown_cover_pct_median": 55,
+ "year": 2025,
+ "offline_test": false
+}

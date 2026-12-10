@@ -1,6 +1,10 @@
 # Projects described in the structured data on /projects/ (see _includes/schema.html).
 # Keep descriptions to what the project does and its headline result, not how it is built:
 # method write-ups belong in blog posts.
+- id: tree-crown-atlas
+  name: TreeCrownAtlas
+  description: Finds and outlines each tree in NEON aerial images and maps 219,363 trees in two US forests. Held-out F1 0.768 vs DeepForest 0.728.
+  page: /tree-crown-atlas/
 - id: measure-from-one-photo
   name: Measure from One Photo
   description: Metric depth, a 3D point cloud and real-world distances from one ordinary photo, within 6.4% of LiDAR on average on held-out KITTI frames.

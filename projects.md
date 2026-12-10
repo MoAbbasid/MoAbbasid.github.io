@@ -2,18 +2,39 @@
 layout: page
 permalink: /projects/index.html
 title: Projects
-description: "Computer vision projects with demos: metric distances from a single photo, visual document QA, dashcam cone mapping, and Malaysian election analytics."
+description: "Computer vision projects with demos: tree crown mapping from aerial images, metric distances from one photo, visual document QA, and dashcam cone mapping."
 lede: Each project has a short demo. Click a video to play it, and click again to stop.
 ---
 
 {% include click-gif-assets.html %}
 
 <nav class="jump" aria-label="Projects on this page">
+  <a href="#tree-crown-atlas">TreeCrownAtlas</a>
   <a href="#measure-from-one-photo">Measure from One Photo</a>
   <a href="#visual-document-qa">Visual Document QA</a>
   <a href="#roadwork-cone-mapping">RoadWork Cone Mapping</a>
   <a href="#malaysia-seat-analytics">Malaysia Seat Analytics</a>
 </nav>
+
+<section class="project" id="tree-crown-atlas" markdown="1">
+
+## TreeCrownAtlas {#tree-crown-atlas-title}
+
+TreeCrownAtlas finds each tree in public aerial images and draws the outline of its crown. LiDAR data gives the height and the width of each tree. An interactive map shows 219,363 trees in two US forests: Harvard Forest (Massachusetts) and Wind River (Washington). Click a tree to see its data.
+
+{% include click-gif.html video="/assets/tree-crown-atlas-demo.mp4" poster="/assets/tree-crown-atlas-poster.jpg" alt="Aerial view of a forest. Tree crown outlines appear, coloured by height. Single trees show their height and crown size." w="960" h="540" eager="true" duration="0:56" %}
+
+{% include project-meta.html stack="Python, PyTorch, object detection, image segmentation, LiDAR, MapLibre GL JS, PMTiles" data="NEON aerial images and LiDAR, NeonTreeEvaluation, NEON hand-drawn crowns (all CC BY 4.0)" more="/tree-crown-atlas/" more_label="Open the TreeCrownAtlas map" %}
+
+### Results
+
+On held-out NEON test plots, scored once:
+
+* Finds trees with an F1 score of 0.768 on 154 NeonTreeEvaluation plots at 21 sites. DeepForest, the standard open-source tree detector, gets 0.728.
+* Crown outlines match 2,023 hand-drawn crowns on 38 plots with an F1 score of 0.752 at IoU 0.6. DeepForest gets 0.629.
+* All settings come from separate development plots, before the final run.
+
+</section>
 
 <section class="project" id="measure-from-one-photo" markdown="1">
 
@@ -21,7 +42,7 @@ lede: Each project has a short demo. Click a video to play it, and click again t
 
 Give it one ordinary photo. It returns a metric depth map, a rotatable 3D point cloud, the distance to every car, person and cyclist, and the real distance between any two points you click. No calibration or camera details needed: the model predicts the focal length from the image.
 
-{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" eager="true" duration="1:28" %}
+{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" duration="1:28" %}
 
 {% include project-meta.html stack="Python, PyTorch, UniDepthV2-L, YOLO26l-seg, OpenCV, Plotly, Gradio" data="KITTI 3D object benchmark, with Velodyne LiDAR as ground truth" %}
 

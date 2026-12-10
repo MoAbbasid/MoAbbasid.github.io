@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TreeCrownAtlas: every tree in two US forests</title>
+<meta name="description" content="A map of each tree crown in two US forests: Harvard Forest and Wind River. Click a crown to see its height and size.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e0603a%22 fill-opacity=%22.35%22 stroke=%22%23e0603a%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/pmtiles.js"></script>
+</head>
+<body>
+<div id="map" role="region" aria-label="Map of tree crowns on aerial images"></div>
+
+<aside id="panel" aria-labelledby="title">
+  <div class="head">
+    <h1 id="title">TreeCrownAtlas<span class="sub" id="subtitle">Every tree in two US forests</span></h1>
+    <button id="collapse" class="collapse" type="button" aria-expanded="true" aria-controls="panel-body">
+      <span aria-hidden="true" class="chev"></span><span class="visually-hidden">Show or hide the panel</span>
+    </button>
+  </div>
+
+  <div id="panel-body">
+    <nav id="sites" class="sites" aria-label="Forests" hidden></nav>
+
+    <p class="lede">Each outline is one tree crown. A model found the crowns in aerial images with 10&nbsp;cm pixels. Click a crown to see its height and size.</p>
+
+    <dl class="stats" id="stats" hidden>
+      <div><dt>Trees</dt><dd></dd></div>
+      <div><dt>Median height</dt><dd></dd></div>
+      <div><dt>Trees per hectare</dt><dd></dd></div>
+    </dl>
+    <p id="test-note" class="status" hidden>Test data. These are not real results.</p>
+    <p id="status" class="status" role="status" hidden></p>
+
+    <fieldset class="layers">
+      <legend>Layers</legend>
+      <label class="check"><input type="checkbox" id="toggle-crowns" checked> Tree crowns</label>
+      <label class="check"><input type="checkbox" id="toggle-hectares"> Values per hectare</label>
+      <label class="pick" for="metric"><span>Value</span>
+        <select id="metric" disabled>
+          <option value="trees_per_ha">Trees per hectare</option>
+          <option value="crown_cover_pct">Crown cover (%)</option>
+          <option value="height_p50">Median tree height (m)</option>
+          <option value="height_p90">Height of the tallest 10% (m)</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <figure class="legend" id="legend-crowns" aria-labelledby="legend-crowns-title">
+      <figcaption id="legend-crowns-title">Crown colour: tree height</figcaption>
+      <div class="ramp ramp-height" aria-hidden="true"></div>
+      <div class="ticks ticks-height"><span>5&nbsp;m</span><span>15</span><span>22</span><span>30</span><span>45&nbsp;m</span></div>
+    </figure>
+
+    <figure class="legend" id="legend-hectares" aria-labelledby="legend-hectares-title" hidden>
+      <figcaption id="legend-hectares-title">Trees per hectare</figcaption>
+      <div class="ramp ramp-hectare" aria-hidden="true"></div>
+      <div class="ticks" id="hectare-ticks"></div>
+      <p class="note" id="hectare-note">Each square is 100&nbsp;m × 100&nbsp;m (1&nbsp;hectare).</p>
+    </figure>
+
+    <details>
+      <summary>How this map is made</summary>
+      <ol class="method">
+        <li>A computer vision model finds each tree crown in the aerial images.</li>
+        <li>Lidar data gives the height of each crown.</li>
+        <li>We test the model on plots where people drew the tree crowns by hand.</li>
+      </ol>
+      <p>Each outline is a model result. It is not a field measurement.</p>
+    </details>
+
+    <details id="about">
+      <summary>Data and credits</summary>
+      <div id="credits">
+        <p>Images and canopy height: National Ecological Observatory Network (NEON).</p>
+      </div>
+    </details>
+  </div>
+</aside>
+
+<script type="module" src="map.js"></script>
+</body>
+</html>

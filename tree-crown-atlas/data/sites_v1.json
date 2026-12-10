@@ -1,0 +1,58 @@
+{
+ "sites": [
+  {
+   "code": "HARV",
+   "name": "Harvard Forest",
+   "short": "Harvard Forest",
+   "state": "Massachusetts",
+   "dir": "data/harv/",
+   "basemap": "https://huggingface.co/datasets/Abbasid/harv-crown-map/resolve/main/harv_basemap_2022_v1.pmtiles",
+   "bounds": [
+    [
+     -72.18756,
+     42.52528
+    ],
+    [
+     -72.16243,
+     42.54386
+    ]
+   ],
+   "start": {
+    "center": [
+     -72.1745,
+     42.5357
+    ],
+    "zoom": 17.2
+   },
+   "area_km2": 4.0,
+   "year": 2022
+  },
+  {
+   "code": "WREF",
+   "name": "Wind River Experimental Forest",
+   "short": "Wind River",
+   "state": "Washington",
+   "dir": "data/wref/",
+   "basemap": "https://huggingface.co/datasets/Abbasid/harv-crown-map/resolve/main/wref_basemap_2025_v1.pmtiles",
+   "bounds": [
+    [
+     -121.95773,
+     45.79669
+    ],
+    [
+     -121.9447,
+     45.80581
+    ]
+   ],
+   "start": {
+    "center": [
+     -121.95187,
+     45.8008
+    ],
+    "zoom": 17.2
+   },
+   "area_km2": 1.0,
+   "year": 2025
+  }
+ ]
+}
