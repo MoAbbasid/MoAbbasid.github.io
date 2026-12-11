@@ -3,7 +3,7 @@ layout: page
 permalink: /projects/index.html
 title: Projects
 description: "Computer vision projects with demos: tree crown mapping from aerial images, metric distances from one photo, visual document QA, and dashcam cone mapping."
-lede: Each project has a short demo. Click a video to play it, and click again to stop.
+lede: Each project has a short demo. Tap or click a video to play it, and again to stop. The corner button plays it full screen.
 ---
 
 {% include click-gif-assets.html %}

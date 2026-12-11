@@ -53,6 +53,9 @@ greens chosen for 7:1+ contrast in each theme.
 - keyboard focus shows four green corner brackets; text selection is green;
 - a thin green crosshair cursor over images only;
 - demo videos show `demo 1:28`, then `loading frames…`, then `stop`;
+  a 44px corner button plays the video full screen with native controls (on a phone the inline video is
+  too small to read). iPhone Safari has no element full screen, so there the script drops `playsinline`
+  and lets iOS open its own player;
 - the 404 page is an empty dashed box labelled `page 0.00`.
 - on desktop the scrollbar is a green bar on a dotted track (Firefox: plain thin green; phones: native).
   A dashed detection-box bar was tried and looked fussy at that size.

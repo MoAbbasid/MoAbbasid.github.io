@@ -16,7 +16,7 @@ Cones detected on dashcam frames from the CMU ROADWork dataset and mapped along 
 
 ## Route in capture order
 
-Press play to watch the route build from the first frame to the last. Click a dot to see its cone count.
+Press play to watch the route build from the first frame to the last. Tap or click a dot to see its cone count.
 
 <iframe src="/assets/maps/route_map_los_angeles_A.html" title="Los Angeles route map, built in capture order" loading="lazy" class="map"></iframe>
 
@@ -24,7 +24,7 @@ Press play to watch the route build from the first frame to the last. Click a do
 
 ## Direction of travel
 
-The moving dashes show which way the vehicle travelled. Hover over a dot to see its frame number and cone count.
+The moving dashes show which way the vehicle travelled. Hover over or tap a dot to see its frame number and cone count.
 
 <iframe src="/assets/maps/route_map_los_angeles_B.html" title="Los Angeles route map, moving dashes show direction of travel" loading="lazy" class="map"></iframe>
 

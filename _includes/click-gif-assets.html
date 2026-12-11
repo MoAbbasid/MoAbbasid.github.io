@@ -1,26 +1,74 @@
 <script>
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest ? e.target.closest('.click-gif') : null;
-  if (!btn) { return; }
-  var v = btn.querySelector('video');
-  if (btn.classList.contains('is-playing')) {
+(function () {
+  function start(btn, v) {
+    if (btn.classList.contains('is-playing') || btn.classList.contains('is-loading')) { return; }
+    btn.classList.add('is-loading');
+    v.onplaying = function () {
+      btn.classList.remove('is-loading');
+      btn.classList.add('is-playing');
+      btn.setAttribute('aria-pressed', 'true');
+    };
+    v.onerror = function () { btn.classList.remove('is-loading'); };
+    v.src = btn.getAttribute('data-video');
+    var p = v.play();
+    if (p && p.catch) { p.catch(function () { btn.classList.remove('is-loading'); }); }
+  }
+
+  function stop(btn, v) {
     v.pause();
     v.removeAttribute('src');
     v.load();
-    btn.classList.remove('is-playing');
+    btn.classList.remove('is-playing', 'is-loading');
     btn.setAttribute('aria-pressed', 'false');
-    return;
   }
-  if (btn.classList.contains('is-loading')) { return; }
-  btn.classList.add('is-loading');
-  v.onplaying = function () {
-    btn.classList.remove('is-loading');
-    btn.classList.add('is-playing');
-    btn.setAttribute('aria-pressed', 'true');
-  };
-  v.onerror = function () { btn.classList.remove('is-loading'); };
-  v.src = btn.getAttribute('data-video');
-  var p = v.play();
-  if (p && p.catch) { p.catch(function () { btn.classList.remove('is-loading'); }); }
-});
+
+  // Full screen: the video itself goes full screen with native controls, so it can be paused and scrubbed.
+  // iPhone Safari has no element full screen; there, playing without `playsinline` opens its own player.
+  function fullscreen(btn, v) {
+    var req = v.requestFullscreen || v.webkitRequestFullscreen;
+    if (req) {
+      start(btn, v);
+      var r = req.call(v);
+      if (r && r.catch) { r.catch(function () {}); }
+    } else if (v.webkitEnterFullscreen) {
+      v.removeAttribute('playsinline');
+      if (btn.classList.contains('is-playing')) {
+        try { v.webkitEnterFullscreen(); } catch (err) {}
+      } else {
+        start(btn, v);
+      }
+    }
+  }
+
+  function leftFullscreen(v) {
+    v.controls = false;
+    v.setAttribute('playsinline', '');
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) { return; }
+    var fs = e.target.closest('.click-gif__fs');
+    var btn = fs ? fs.parentNode.querySelector('.click-gif') : e.target.closest('.click-gif');
+    if (!btn) { return; }
+    var v = btn.querySelector('video');
+    if (fs) { fullscreen(btn, v); return; }
+    if (btn.classList.contains('is-playing')) { stop(btn, v); } else { start(btn, v); }
+  });
+
+  function onFsChange() {
+    var el = document.fullscreenElement || document.webkitFullscreenElement;
+    if (el && el.matches('.click-gif video')) { el.controls = true; }
+    document.querySelectorAll('.click-gif video[controls]').forEach(function (v) {
+      if (v !== el) { leftFullscreen(v); }
+    });
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  // iPhone's own player fires this on the video when it closes.
+  document.addEventListener('webkitendfullscreen', function (e) {
+    var v = e.target;
+    leftFullscreen(v);
+    if (v.paused && v.getAttribute('src')) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+  }, true);
+})();
 </script>
