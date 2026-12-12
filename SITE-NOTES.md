@@ -52,10 +52,14 @@ greens chosen for 7:1+ contrast in each theme.
 - pictures load slightly blurred and sharpen once, like a lens focusing;
 - keyboard focus shows four green corner brackets; text selection is green;
 - a thin green crosshair cursor over images only;
-- demo videos show `demo 1:28`, then `loading frames…`, then `stop`;
-  a 44px corner button plays the video full screen with native controls (on a phone the inline video is
-  too small to read). iPhone Safari has no element full screen, so there the script drops `playsinline`
-  and lets iOS open its own player;
+- demo videos show `demo 1:28`, then `loading frames…`; a control bar joined under each video has
+  play/pause, time, a seek bar (green = watched, grey = downloaded; shimmers while the first frames
+  load; arrow keys jump 5 s), a speed button (1× → 1.5× → 2× → .5×, remembered per device) and a 44px
+  full-screen button that switches to native controls (on a phone the inline video is too small to read).
+  iPhone Safari has no element full screen, so there the script drops `playsinline` and lets iOS open its
+  own player. Hovering a demo with a mouse fetches only its header so playback starts sooner (skipped on
+  Data Saver); demos pause when scrolled out of view and resume when back. The bar sits below the video,
+  not over it, so it never covers the demo's own labels;
 - the 404 page is an empty dashed box labelled `page 0.00`.
 - on desktop the scrollbar is a green bar on a dotted track (Firefox: plain thin green; phones: native).
   A dashed detection-box bar was tried and looked fussy at that size.
