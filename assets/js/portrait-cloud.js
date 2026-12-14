@@ -1,6 +1,6 @@
 /* Hovering the sidebar photo turns it into a 3D dot cloud of the same person, tilting toward the mouse;
    dragging with the button held spins it further (round the back if you like), letting go eases it back.
-   Desktop only (a mouse that can hover), nothing under reduced motion. The ~11 KB of dots
+   Desktop only (a mouse that can hover), nothing under reduced motion. The ~13 KB of dots
    (assets/portrait-cloud.bin, made by tools/make_pointcloud.py) are fetched on the first hover. */
 (function () {
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;

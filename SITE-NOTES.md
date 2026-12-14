@@ -71,9 +71,13 @@ greens chosen for 7:1+ contrast in each theme.
   sliding-window detector with low scores, then settles (skipped under reduced motion).
 - hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots; the
   label stays `researcher 0.97` (a `depth` label was tried and dropped). Holding the button and dragging spins it
-  further, round the back if you like; letting go eases it back. The depth is approximate (Vision outline + face landmarks, kept shallow so the face
-  does not jut out). Photo-coloured dots looked creepy; gray dots (`--muted`) and a gray-to-green depth mix were
-  tried and may come back. The dots (`assets/portrait-cloud.bin`, ~11 KB) load on the first hover only, and
+  further, round the back if you like; letting go eases it back. The depth is approximate, drawn by hand from the Vision outline and face landmarks (no depth model,
+  by choice). Tuned with the owner in Dec 2026: nose at 75%, the beard traced from the photo's dark pixels and
+  raised as its own layer with solid sides, face mirrored left to right so it doesn't lean, whole head tilted
+  slightly forward so the forehead just leads the beard, a corner chin whose underside goes back with a slight
+  rise to an upright throat well behind it (not a sloping "double chin"), and a little thickness at the sides
+  of the head. The numbers are at the top of `tools/make_pointcloud.py`. Photo-coloured dots looked creepy; gray dots (`--muted`) and a gray-to-green depth mix were
+  tried and may come back. The dots (`assets/portrait-cloud.bin`, ~12.7 KB) load on the first hover only, and
   nothing runs under reduced motion or on touch screens (`assets/js/portrait-cloud.js`);
 - on desktop the scrollbar is a green bar on a dotted track (Firefox: plain thin green; phones: native).
   A dashed detection-box bar was tried and looked fussy at that size.
