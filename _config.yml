@@ -122,6 +122,7 @@ exclude:                         # Folders/files ignored during build
   - "README.md"
   - "SITE-NOTES.md"
   - "tools"
+  - "docs"
   - "LICENSE"
   - "minimal-mistakes.sublime-project"
   - "minimal-mistakes.sublime-workspace"

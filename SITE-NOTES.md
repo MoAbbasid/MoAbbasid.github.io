@@ -26,7 +26,8 @@ Written after the November 2026 redesign. Live at https://moabbasid.github.io (G
 | `404.md` | "No page detected here" page |
 | `assets/thumbs/` | Home thumbnails: `<project>.jpg` (before) and `<project>-after.jpg` (shown on hover) |
 | `images/` | Photo, favicons, link-preview card (`og-card.jpg`) |
-| `tools/` | Scripts that regenerate the photo, icons, card and thumbnails (not published) |
+| `tools/` | Scripts that regenerate the photo, icons, card, thumbnails and hover dot cloud (not published) |
+| `docs/` | Design notes and plans (not published) |
 | `robots.txt` | Allows crawling, points to the sitemap |
 
 ## Design decisions
@@ -57,6 +58,11 @@ greens chosen for 7:1+ contrast in each theme.
   too small to read). iPhone Safari has no element full screen, so there the script drops `playsinline`
   and lets iOS open its own player;
 - the 404 page is an empty dashed box labelled `page 0.00`.
+- hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots, and the
+  label reads `depth`. The depth is approximate (Vision outline + face landmarks, kept shallow so the face
+  does not jut out). Photo-coloured dots looked creepy; gray dots (`--muted`) and a gray-to-green depth mix were
+  tried and may come back. The dots (`assets/portrait-cloud.bin`, ~11 KB) load on the first hover only, and
+  nothing runs under reduced motion or on touch screens (`assets/js/portrait-cloud.js`);
 - on desktop the scrollbar is a green bar on a dotted track (Firefox: plain thin green; phones: native).
   A dashed detection-box bar was tried and looked fussy at that size.
 
@@ -132,6 +138,8 @@ avoids these workarounds.
 - `python3 tools/make_photo.py` rebuilds the photo, favicons and share card from the original photo in git
   history (commit `0667357`). Needs macOS 14+, Pillow, and Edge or Chrome for the card.
 - `python3 tools/make_thumbs.py` rebuilds every home thumbnail from the demo videos. Needs ffmpeg and Pillow.
+- `python3 tools/make_pointcloud.py` rebuilds `assets/portrait-cloud.bin` from `images/abbas.jpg` (run it after
+  changing the photo), and `python3 tools/test_pointcloud.py` checks the result. Needs macOS 14+ and Pillow.
 
 ## Open ideas
 

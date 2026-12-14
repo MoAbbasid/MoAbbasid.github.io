@@ -193,6 +193,11 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
   .is-home .bbox { animation: detect 0.7s cubic-bezier(.2,.7,.2,1) 0.15s both; }
   .is-home .bbox__label { animation: label-in 0.2s ease-out 0.15s both; }
 }
+/* Hover: the photo becomes a depth dot cloud (assets/js/portrait-cloud.js, desktop only) */
+.portrait__cloud { position: absolute; left: -3rem; top: -3rem; width: calc(100% + 6rem); height: calc(100% + 6rem); pointer-events: none; z-index: 1; }
+.portrait .bbox { z-index: 2; }
+.portrait.is-cloud img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .portrait img { transition: opacity .35s ease; } }
 @keyframes detect { from { inset: -1.5rem; opacity: 0; } to { inset: 0.15rem; opacity: 1; } }
 @keyframes label-in { from { opacity: 0; } to { opacity: 1; } }
 
