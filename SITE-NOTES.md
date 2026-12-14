@@ -58,8 +58,8 @@ greens chosen for 7:1+ contrast in each theme.
   too small to read). iPhone Safari has no element full screen, so there the script drops `playsinline`
   and lets iOS open its own player;
 - the 404 page is an empty dashed box labelled `page 0.00`.
-- hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots, and the
-  label reads `depth`. The depth is approximate (Vision outline + face landmarks, kept shallow so the face
+- hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots; the
+  label stays `researcher 0.97` (a `depth` label was tried and dropped). The depth is approximate (Vision outline + face landmarks, kept shallow so the face
   does not jut out). Photo-coloured dots looked creepy; gray dots (`--muted`) and a gray-to-green depth mix were
   tried and may come back. The dots (`assets/portrait-cloud.bin`, ~11 KB) load on the first hover only, and
   nothing runs under reduced motion or on touch screens (`assets/js/portrait-cloud.js`);

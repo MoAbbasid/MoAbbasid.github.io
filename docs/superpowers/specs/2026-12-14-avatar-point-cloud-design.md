@@ -11,7 +11,7 @@ depth and LiDAR projects, and shows the skill rather than claiming it.
 - Hover: the photo fades out and a cloud of separate round dots takes its place (~0.4s), fitted inside the
   green box. The cloud tilts toward the mouse (about ±25° sideways, ±13° up/down) with a slight idle sway.
   Leaving reverses it back into the photo.
-- Label reads `depth` while hovered, back to `researcher 0.97` after.
+- The label stays `researcher 0.97` throughout (a `depth` label was shipped briefly and removed at the owner's request).
 - Look as approved: **green** dots (the box green `#19c26b`, same in both themes), **High** depth,
   **no backdrop**, **Sparse** (about 2,700 dots, chosen by Claude), no scan sweep. Nearer and lighter parts of
   the photo get slightly bigger, stronger dots, which is what keeps the 3D shape readable in one colour.

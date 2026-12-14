@@ -5,11 +5,10 @@
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var fig = document.querySelector('.portrait'), img = fig && fig.querySelector('img');
-  var label = fig && fig.querySelector('.bbox__label');
-  if (!img || !label || !window.fetch) return;
+  if (!img || !window.fetch) return;
 
   var DUR = 420, SWAY = 0.12, MAX_YAW = 0.45, MAX_PITCH = 0.225, RELIEF = 1, FOCAL = 3.2;
-  var saved = null, cv, ctx, P, N, hx, hy, zoom, colour = '#19c26b';
+  var cv, ctx, P, N, hx, hy, zoom, colour = '#19c26b';
   var X, Y, Q, loading = false, failed = false, inside = false;
   var target = 0, t = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, raf = 0, last = 0, t0 = 0;
 
@@ -74,23 +73,11 @@
     else { raf = 0; ctx.clearRect(0, 0, cv.width, cv.height); }   // idle: no work at all
   }
 
-  // Park the label's own nodes rather than copying its text: the home page's score count-up keeps writing to
-  // the same score element, so the real 0.97 comes back even if the hover started mid-count.
-  function setLabel(on) {
-    if (on && !saved) {
-      saved = document.createDocumentFragment();
-      while (label.firstChild) saved.appendChild(label.firstChild);
-      label.textContent = 'depth';
-    } else if (!on && saved) {
-      label.textContent = ''; label.appendChild(saved); saved = null;
-    }
-  }
-
   function enter() {
     var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);   // re-sized each time, follows zoom and resizes
     colour = getComputedStyle(fig).getPropertyValue('--box').trim() || colour;
-    target = 1; t0 = performance.now(); fig.classList.add('is-cloud'); setLabel(true);
+    target = 1; t0 = performance.now(); fig.classList.add('is-cloud');
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
 
@@ -102,7 +89,7 @@
   fig.addEventListener('pointerleave', function () {
     inside = false;
     if (!cv || !target) return;
-    target = 0; tYaw = 0; tPitch = 0; fig.classList.remove('is-cloud'); setLabel(false);
+    target = 0; tYaw = 0; tPitch = 0; fig.classList.remove('is-cloud');
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   });
   fig.addEventListener('pointermove', function (ev) {
