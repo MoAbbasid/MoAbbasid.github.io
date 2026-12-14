@@ -3,7 +3,7 @@
 # --------------------------------------------------
 title: Mohamed Abbas Elsayed   # Main site title (appears in browser tab & RSS)
 tagline: Here is personal website of Mohamed Abbas Elsayed. Powered by Jekyll, based on the Minimal Mistakes theme.  # Optional short tagline, used by some layouts
-headline: Computer Vision Researcher   # Short role shown after your name in the homepage <title>
+# headline: Computer Vision Researcher   # optional: shown after your name in the home page <title>
 description: Graduate researcher in applied computer vision. Projects, publications and writing.  # Strongly recommended for SEO & social cards
 
 # TIP ── For local development you can comment out `url`

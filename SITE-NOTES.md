@@ -111,7 +111,7 @@ person looks the same everywhere.
 
 ## SEO
 
-Titles: home = name + `headline:`; posts = post title; other pages = page + name. Each page should have a
+Titles: home = name only (Dec 2026: the owner dropped "Computer Vision Researcher"; set `headline:` to add one back); posts = post title; other pages = page + name. Each page should have a
 `description:` under 160 characters (home is set in `index.md`). Pages can set `image:` and `image_alt:`
 for their own share picture; otherwise `images/og-card.jpg` is used. Structured data lives in
 `_includes/schema.html`; check it with Google's Rich Results Test after deploys. The map pages are
