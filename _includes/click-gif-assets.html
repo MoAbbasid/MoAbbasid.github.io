@@ -196,6 +196,23 @@
     });
   }
 
+  // The bar sits over the video: moving the mouse over a playing demo shows it, and it fades 1.8 s after the
+  // mouse stops or leaves. (Paused demos and keyboard focus keep it shown through CSS alone.)
+  function wake(wrap, ms) {
+    var d = get(wrap);
+    wrap.classList.add('is-awake');
+    clearTimeout(d.sleep);
+    d.sleep = setTimeout(function () { wrap.classList.remove('is-awake'); }, ms);
+  }
+  document.addEventListener('pointermove', function (e) {
+    var wrap = e.target.closest && e.target.closest('.click-gif-wrap.is-active');
+    if (wrap) { wake(wrap, 1800); }
+  });
+  document.addEventListener('pointerout', function (e) {
+    var wrap = e.target.closest && e.target.closest('.click-gif-wrap.is-active');
+    if (wrap && !wrap.contains(e.relatedTarget)) { wake(wrap, 300); }
+  });
+
   function onFsChange() {
     var el = document.fullscreenElement || document.webkitFullscreenElement;
     if (el && el.matches('.click-gif video')) { el.controls = true; }

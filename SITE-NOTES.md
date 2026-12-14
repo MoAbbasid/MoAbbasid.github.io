@@ -53,14 +53,18 @@ greens chosen for 7:1+ contrast in each theme.
 - pictures load slightly blurred and sharpen once, like a lens focusing;
 - keyboard focus shows four green corner brackets; text selection is green;
 - a thin green crosshair cursor over images only;
-- demo videos show `demo 1:28`, then `loading frames…`; a control bar joined under each video has
+- demo videos show `demo 1:28`, then `loading frames…`; once started, a control bar laid over the bottom of the video
+  (white on a dark fade) has
   play/pause, time, a seek bar (green = watched, grey = downloaded; shimmers while the first frames
   load; arrow keys jump 5 s), a speed button (1× → 1.5× → 2× → .5×, remembered per device) and a 44px
   full-screen button that switches to native controls (on a phone the inline video is too small to read).
   iPhone Safari has no element full screen, so there the script drops `playsinline` and lets iOS open its
   own player. Hovering a demo with a mouse fetches only its header so playback starts sooner (skipped on
-  Data Saver); demos pause when scrolled out of view and resume when back. The bar sits below the video,
-  not over it, so it never covers the demo's own labels;
+  Data Saver); demos pause when scrolled out of view and resume when back. While playing, the bar shows
+  only when the mouse moves (fades 1.8 s after it stops or leaves), when paused, or with keyboard focus.
+  Before a demo starts only the full-screen button shows, top right. Dec 2026: the owner chose this overlay
+  over a bar under the video, knowing it covers the burned-in captions while visible (a slimmer 30px overlay
+  that cleared them was also tried);
 - the 404 page is an empty dashed box labelled `page 0.00`.
 - hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots; the
   label stays `researcher 0.97` (a `depth` label was tried and dropped). The depth is approximate (Vision outline + face landmarks, kept shallow so the face
