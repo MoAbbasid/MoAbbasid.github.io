@@ -15,7 +15,7 @@ canvas laid over `.portrait`, with a hand-written 3D projection.
 
 ## Global Constraints
 
-- Look: dots in `--muted` read from `document.documentElement` each frame; relief 1.0 ("High"); no backdrop; ~2,700 dots ("Sparse").
+- Look: dots in the box green `#19c26b`; relief 1.0 ("High"); no backdrop; ~2,700 dots ("Sparse"); no sweep.
 - No photo colours, no green dots. The face keeps the flattened relief from the prototype's `build.py`.
 - Tilt limits: yaw ±0.45 rad, pitch ±0.225 rad, idle sway amplitude 0.12 rad, transition ~420 ms.
 - Label text while hovered: exactly `depth`; restored to the original markup on leave.
@@ -27,7 +27,7 @@ canvas laid over `.portrait`, with a hand-written 3D projection.
 
 1. Fetch of the points file fails (offline, 404): the photo must stay visible and the label unchanged, no console error thrown.
 2. Pointer leaves before the data has loaded: no cloud appears afterwards and the photo is not left hidden.
-3. Theme toggled while hovering: dot colour follows the new `--muted` on the next frame.
+3. Theme toggled while hovering: dots stay green and readable on both page colours.
 4. Touch laptop or phone: no canvas is created, the photo behaves as today.
 5. Window resized or zoomed between hovers: the canvas is re-sized on each `pointerenter`, so dots stay aligned with the photo.
 
@@ -92,14 +92,14 @@ assert head and body and max(head) - max(body) < 0.4                     # face 
   bullet (hover turns the photo into a gray depth-dot cloud, label `depth`, desktop only, static under reduced
   motion; tried photo colours and green dots, both dropped as creepy / competing with the box) and the regenerate
   command `python3 tools/make_pointcloud.py`.
-- [ ] **Step 4: Build and preview.** Needs Jekyll, which is not installed: ask the owner before running the
-  `gem install` line in `SITE-NOTES.md` "Local preview". Then build to `/tmp/site` per those notes, serve, and
-  check in the browser pane:
+- [ ] **Step 4: Verify.** Jekyll is not installed and the owner asked to push without a full-site preview, so
+  verify on a static test page that uses the real `site.css`, the sidebar markup, the real script and the real
+  bin, then check in the browser pane:
   - home and `/projects/`: hover shows dots, label `depth`; leave restores photo and `researcher 0.97`;
-  - light and dark theme (toggle while hovering): dots follow `--muted`;
-  - Review Focus 1: block `portrait-cloud.bin` (rename it in `/tmp/site`) → photo stays, no console errors;
+  - light and dark theme (toggle while hovering): green dots readable on both;
+  - Review Focus 1: block `portrait-cloud.bin` (rename it) → photo stays, no console errors;
   - Review Focus 2: enter and leave quickly on a fresh load → photo visible afterwards;
   - Review Focus 4: mobile viewport preset → no `.portrait__cloud` in the DOM;
   - Review Focus 5: hover, resize the window narrower (still desktop), hover again → dots line up with the photo;
-  - no console errors on any page; `docs/` absent from `/tmp/site`.
-- [ ] **Step 5: Commit** the five files. Do not push; the owner previews first.
+  - no console errors; nothing but the script loads before the first hover.
+- [ ] **Step 5: Commit** the five files and push to `main` (owner asked to push).

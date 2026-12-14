@@ -12,16 +12,19 @@ depth and LiDAR projects, and shows the skill rather than claiming it.
   green box. The cloud tilts toward the mouse (about ±25° sideways, ±13° up/down) with a slight idle sway.
   Leaving reverses it back into the photo.
 - Label reads `depth` while hovered, back to `researcher 0.97` after.
-- Look as approved: **Soft** dots (the theme's `--muted` colour, so dark gray in light mode and light gray in
-  dark), **High** depth, **no backdrop**, **Sparse** (about 2,700 dots, chosen by Claude). Nearer and lighter
-  parts of the photo get slightly bigger, stronger dots.
+- Look as approved: **green** dots (the box green `#19c26b`, same in both themes), **High** depth,
+  **no backdrop**, **Sparse** (about 2,700 dots, chosen by Claude), no scan sweep. Nearer and lighter parts of
+  the photo get slightly bigger, stronger dots, which is what keeps the 3D shape readable in one colour.
+- Changed 14 Dec from Soft gray to green at the owner's request. Gray (`--muted`) and a gray-to-green depth mix
+  were both prototyped and may come back later.
 
 ## Non-goals / anti-goals
-- No photo colours on the dots (read as creepy), no green dots (the box stays the one green thing).
+- No photo colours on the dots (read as creepy).
 - Face must not jut out like a mask; the depth stays the flattened relief from the prototype.
 - No full spin (single photo has no back of head).
 - No effect on phones or touch screens, and none under reduced motion: the photo stays as it is.
-- No change to how the page loads: nothing extra downloads until the first hover.
+- Keep the page fast: nothing extra downloads until the first hover, the script is small and deferred, and
+  no animation runs while the photo is idle.
 
 ## Approaches considered
 1. **Approximate depth from macOS Vision (outline + face landmarks), shipped as approved.** No downloads, the
