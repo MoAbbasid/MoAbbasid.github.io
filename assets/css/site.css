@@ -197,6 +197,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 .portrait__cloud { position: absolute; left: -3rem; top: -3rem; width: calc(100% + 6rem); height: calc(100% + 6rem); pointer-events: none; z-index: 1; }
 .portrait .bbox { z-index: 2; }
 .portrait.is-cloud img { opacity: 0; }
+.portrait.is-cloud, .portrait.is-cloud img { cursor: grab; }   /* drag spins the cloud */
+.portrait.is-dragging, .portrait.is-dragging img { cursor: grabbing; }
 @media (prefers-reduced-motion: no-preference) { .portrait img { transition: opacity .35s ease; } }
 @keyframes detect { from { inset: -1.5rem; opacity: 0; } to { inset: 0.15rem; opacity: 1; } }
 @keyframes label-in { from { opacity: 0; } to { opacity: 1; } }
@@ -320,6 +322,16 @@ html:has(.jump) { scroll-padding-top: 8.5rem; }
 .project h2 { margin-top: 0; }
 .project h3 { font-size: 1rem; }
 
+/* Tracker: the demo of the project in view gets a box and a track ID (script in projects.md) */
+.project .click-gif-wrap { margin-top: 2.25rem; }
+.track { position: absolute; inset: -5px; border: 2px solid var(--box); border-radius: 3px; pointer-events: none; opacity: 0; }
+.track__label { position: absolute; left: -2px; top: -1.35rem; background: var(--box); color: #06210f; font: 500 0.7rem/1 var(--mono); padding: 0.3rem 0.4rem; white-space: nowrap; border-radius: 2px 2px 0 0; }
+.is-tracked .track { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .track { transform: scale(1.03); transition: opacity .3s ease, transform .3s ease; }
+  .is-tracked .track { transform: none; transition: opacity .12s ease, transform .28s cubic-bezier(.2,.7,.2,1); }
+}
+
 .facts { margin: 0 0 1.25rem; font-size: 0.95rem; }
 .facts__row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
 .facts__row:first-child { border-top: 1px solid var(--rule); }
@@ -400,6 +412,7 @@ html:has(.jump) { scroll-padding-top: 8.5rem; }
 .notfound { padding-top: 2rem; }
 .notfound__frame { position: relative; width: 7rem; height: 5rem; margin: 1.75rem 0 1.75rem; border: 2px dashed var(--box); }
 .notfound__label { position: absolute; left: -2px; top: -1.35rem; background: var(--box); color: #06210f; font: 500 0.7rem/1 var(--mono); padding: 0.3rem 0.4rem; white-space: nowrap; }
+.notfound__frame.is-scanning { z-index: 1; }
 
 /* ---------- code ---------- */
 

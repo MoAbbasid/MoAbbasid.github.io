@@ -65,9 +65,13 @@ greens chosen for 7:1+ contrast in each theme.
   Before a demo starts only the full-screen button shows, top right. Dec 2026: the owner chose this overlay
   over a bar under the video, knowing it covers the burned-in captions while visible (a slimmer 30px overlay
   that cleared them was also tried);
-- the 404 page is an empty dashed box labelled `page 0.00`.
+- on Projects, the demo of the project in view gets a tracker box with a track ID (`#4 roadwork-cone-mapping`)
+  that snaps on and lets go as you scroll (script in `projects.md`; no animation under reduced motion);
+- the 404 page is an empty dashed box labelled `page 0.00`; on load it first steps across the page like a
+  sliding-window detector with low scores, then settles (skipped under reduced motion).
 - hovering the photo (desktop mouse only) turns it into a tilting 3D cloud of about 2,700 green dots; the
-  label stays `researcher 0.97` (a `depth` label was tried and dropped). The depth is approximate (Vision outline + face landmarks, kept shallow so the face
+  label stays `researcher 0.97` (a `depth` label was tried and dropped). Holding the button and dragging spins it
+  further, round the back if you like; letting go eases it back. The depth is approximate (Vision outline + face landmarks, kept shallow so the face
   does not jut out). Photo-coloured dots looked creepy; gray dots (`--muted`) and a gray-to-green depth mix were
   tried and may come back. The dots (`assets/portrait-cloud.bin`, ~11 KB) load on the first hover only, and
   nothing runs under reduced motion or on touch screens (`assets/js/portrait-cloud.js`);

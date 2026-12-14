@@ -1,4 +1,5 @@
-/* Hovering the sidebar photo turns it into a 3D dot cloud of the same person, tilting toward the mouse.
+/* Hovering the sidebar photo turns it into a 3D dot cloud of the same person, tilting toward the mouse;
+   dragging with the button held spins it further (round the back if you like), letting go eases it back.
    Desktop only (a mouse that can hover), nothing under reduced motion. The ~11 KB of dots
    (assets/portrait-cloud.bin, made by tools/make_pointcloud.py) are fetched on the first hover. */
 (function () {
@@ -11,6 +12,7 @@
   var cv, ctx, P, N, hx, hy, zoom, colour = '#19c26b';
   var X, Y, Q, loading = false, failed = false, inside = false;
   var target = 0, t = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, raf = 0, last = 0, t0 = 0;
+  var drag = null;   // {x, y, yaw, pitch} at the moment the button went down
 
   function load() {
     loading = true;
@@ -66,7 +68,7 @@
   function frame(now) {
     var dt = Math.min(50, now - (last || now)); last = now;
     t = Math.max(0, Math.min(1, t + (target ? dt : -dt) / DUR));
-    var sway = target ? Math.sin((now - t0) / 1400) * SWAY : 0;
+    var sway = target && !drag ? Math.sin((now - t0) / 1400) * SWAY : 0;
     yaw += (tYaw + sway - yaw) * 0.08; pitch += (tPitch - pitch) * 0.08;
     draw();
     if (t > 0 || target) raf = requestAnimationFrame(frame);
@@ -86,15 +88,43 @@
     inside = true;
     if (cv) enter(); else if (!loading && !failed) load();
   });
-  fig.addEventListener('pointerleave', function () {
-    inside = false;
+  function leave() {
     if (!cv || !target) return;
     target = 0; tYaw = 0; tPitch = 0; fig.classList.remove('is-cloud');
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+  fig.addEventListener('pointerleave', function () {
+    inside = false;
+    if (!drag) leave();   // while dragging the pointer is captured; leave() runs on release instead
   });
+  fig.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType !== 'mouse' || ev.button !== 0 || !cv || !target) return;
+    ev.preventDefault();   // no image drag or text selection
+    drag = { x: ev.clientX, y: ev.clientY, yaw: tYaw, pitch: tPitch };
+    fig.setPointerCapture(ev.pointerId); fig.classList.add('is-dragging');
+  });
+  function release(ev) {
+    if (!drag) return;
+    drag = null; fig.classList.remove('is-dragging');
+    var r = fig.getBoundingClientRect();
+    inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+    // spin back the short way round to the hover tilt
+    yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+    if (inside) tilt(ev); else leave();
+  }
+  fig.addEventListener('pointerup', release);
+  fig.addEventListener('pointercancel', release);
   fig.addEventListener('pointermove', function (ev) {
+    if (drag) {
+      tYaw = drag.yaw + (ev.clientX - drag.x) / fig.offsetWidth * Math.PI * 1.5;
+      tPitch = Math.max(-0.7, Math.min(0.7, drag.pitch - (ev.clientY - drag.y) / fig.offsetHeight * 1.2));
+      return;
+    }
+    tilt(ev);
+  });
+  function tilt(ev) {
     var r = fig.getBoundingClientRect();
     tYaw = ((ev.clientX - r.left) / r.width - 0.5) * 2 * MAX_YAW;
     tPitch = -((ev.clientY - r.top) / r.height - 0.5) * 2 * MAX_PITCH;
-  });
+  }
 })();

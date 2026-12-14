@@ -119,12 +119,23 @@ A Streamlit dashboard joining open socio-economic data with GE-14 and GE-15 elec
   if (!nav || !('IntersectionObserver' in window)) return;
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
-  var visible = {}, current = null;
+  var visible = {}, current = null, tracked = {};
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // each demo gets a tracker box (#1, #2 ... in page order) that locks on while its project is current
+  ids.forEach(function (id, i) {
+    var wrap = document.querySelector('#' + id + ' .click-gif-wrap');
+    if (!wrap) return;
+    var box = document.createElement('span'), label = document.createElement('span');
+    box.className = 'track'; box.setAttribute('aria-hidden', 'true');
+    label.className = 'track__label'; label.textContent = '#' + (i + 1) + ' ' + id;
+    box.appendChild(label); wrap.appendChild(box); tracked[id] = wrap;
+  });
   function update() {
     var next = null;
     for (var i = 0; i < ids.length; i++) { if (visible[ids[i]]) { next = ids[i]; break; } }
     if (!next || next === current) return;   // only touch the DOM when the project changes
+    if (tracked[current]) tracked[current].classList.remove('is-tracked');
+    if (tracked[next]) tracked[next].classList.add('is-tracked');
     current = next;
     links.forEach(function (a, i) {
       if (ids[i] === current) {
