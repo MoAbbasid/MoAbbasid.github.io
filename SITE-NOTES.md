@@ -16,7 +16,7 @@ Written after the November 2026 redesign. Live at https://moabbasid.github.io (G
 | `_includes/navigation.html` | Top bar, nav, light/dark toggle |
 | `_includes/sidebar.html` | Photo with the detection box, role, contact links, score count-up |
 | `_includes/contact-links.html` | Email / GitHub / LinkedIn / Medium (+ CV) links, used by sidebar and phone footer |
-| `_includes/project-meta.html` | The Stack / Data / Code / More table under each project |
+| `_includes/project-meta.html` | The Skills / Data / Code / More table under each project. Skills name methods, never exact models or libraries (details on request) |
 | `_includes/click-gif.html` + `click-gif-assets.html` | Click-to-play demo videos and their script |
 | `assets/css/site.css` | The only stylesheet. Colour tokens at the top |
 | `index.md` | Home: bio, project rows with thumbnails, publications, interests, writing |

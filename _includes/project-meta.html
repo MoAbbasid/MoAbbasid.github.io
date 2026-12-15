@@ -1,8 +1,8 @@
 <dl class="facts">
-  <div class="facts__row">
-    <dt>Stack</dt>
-    <dd><ul class="chips">{% assign items = include.stack | split: ", " %}{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul></dd>
-  </div>
+  {% if include.skills %}<div class="facts__row">
+    <dt>Skills</dt>
+    <dd><ul class="chips">{% assign items = include.skills | split: ", " %}{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul></dd>
+  </div>{% endif %}
   {% if include.data %}<div class="facts__row">
     <dt>Data</dt>
     <dd>{{ include.data }}</dd>

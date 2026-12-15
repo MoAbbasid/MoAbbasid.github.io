@@ -24,7 +24,7 @@ TreeCrownAtlas finds each tree in public aerial images and draws the outline of 
 
 {% include click-gif.html video="/assets/tree-crown-atlas-demo.mp4" poster="/assets/tree-crown-atlas-poster.jpg" alt="Aerial view of a forest. Tree crown outlines appear, coloured by height. Single trees show their height and crown size." w="960" h="540" eager="true" duration="0:56" %}
 
-{% include project-meta.html stack="Python, PyTorch, object detection, image segmentation, LiDAR, MapLibre GL JS, PMTiles" data="NEON aerial images and LiDAR, NeonTreeEvaluation, NEON hand-drawn crowns (all CC BY 4.0)" more="/tree-crown-atlas/" more_label="Open the TreeCrownAtlas map" %}
+{% include project-meta.html skills="Aerial object detection, Segmentation, LiDAR, Web mapping" data="NEON aerial images and LiDAR, NeonTreeEvaluation, NEON hand-drawn crowns (all CC BY 4.0)" more="/tree-crown-atlas/" more_label="Open the TreeCrownAtlas map" %}
 
 ### Results
 
@@ -44,7 +44,7 @@ Give it one ordinary photo. It returns a metric depth map, a rotatable 3D point 
 
 {% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" duration="1:28" %}
 
-{% include project-meta.html stack="Python, PyTorch, UniDepthV2-L, YOLO26l-seg, OpenCV, Plotly, Gradio" data="KITTI 3D object benchmark, with Velodyne LiDAR as ground truth" %}
+{% include project-meta.html skills="Monocular depth estimation, Instance segmentation, 3D point clouds" data="KITTI 3D object benchmark, with Velodyne LiDAR as ground truth" %}
 
 ### Results
 
@@ -65,7 +65,7 @@ Point it at a folder of PDFs and ask a question. You get the answer, the page it
 
 {% include click-gif.html video="/assets/visual-doc-qa-demo-v2.mp4" poster="/assets/visual-doc-qa-poster-v2.jpg" alt="Asking questions about WHO situation reports and an IMF report, each answer shown with its cited page and the value highlighted" w="960" h="567" duration="1:34" %}
 
-{% include project-meta.html stack="Python, Docling, PyMuPDF, EVIE-4.5B retriever, Qwen3-VL-8B reader, Gradio" data="WHO Malaysia COVID-19 situation reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
+{% include project-meta.html skills="Document retrieval, Vision-language models, RAG" data="WHO Malaysia COVID-19 situation reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
 
 ### Results
 
@@ -85,7 +85,7 @@ Detects traffic cones on dashcam frames from the CMU ROADWork dataset, estimates
 
 {% include click-gif.html video="/assets/roadwork-cone-mapping-demo.mp4" poster="/assets/roadwork-cone-mapping-poster.jpg" alt="Walkthrough of RoadWork Cone Mapping: detected cones with relative gaps, then a Los Angeles route map" w="720" h="422" duration="0:25" %}
 
-{% include project-meta.html stack="Python, Ultralytics YOLO26, OpenCV, Folium" data="CMU ROADWork (ODC-Attribution)" code="MoAbbasid/roadwork-cone-mapping" more="/projects/roadwork-cone-mapping/" more_label="Interactive route maps" %}
+{% include project-meta.html skills="Object detection, Model fine-tuning, GPS mapping" data="CMU ROADWork (ODC-Attribution)" code="MoAbbasid/roadwork-cone-mapping" more="/projects/roadwork-cone-mapping/" more_label="Interactive route maps" %}
 
 ### Results
 
@@ -103,7 +103,7 @@ A Streamlit dashboard joining open socio-economic data with GE-14 and GE-15 elec
 
 {% include click-gif.html video="/assets/malaysia-seat-analytics-demo.mp4" poster="/assets/malaysia-seat-analytics-poster.jpg" alt="Walkthrough of the Malaysia Seat Analytics dashboard" w="880" h="519" duration="0:50" %}
 
-{% include project-meta.html stack="Python, pandas, Plotly, Streamlit" data="DOSM and ElectionData.MY open data" %}
+{% include project-meta.html skills="Data analysis, Data joining, Interactive dashboards" data="DOSM and ElectionData.MY open data" %}
 
 ### What the data shows
 
