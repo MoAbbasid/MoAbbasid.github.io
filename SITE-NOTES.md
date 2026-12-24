@@ -16,7 +16,7 @@ Written after the November 2026 redesign. Live at https://moabbasid.github.io (G
 | `_includes/navigation.html` | Top bar, nav, light/dark toggle |
 | `_includes/sidebar.html` | Photo with the detection box, role, contact links, score count-up |
 | `_includes/contact-links.html` | Email / GitHub / LinkedIn / Medium (+ CV) links, used by sidebar and phone footer |
-| `_includes/project-meta.html` | The Skills / Data / Code / More table under each project. Skills name methods, never exact models or libraries (details on request) |
+| `_includes/project-meta.html` | The Skills / Data / Code / Live demo / More table under each project. Skills name methods, never exact models or libraries (details on request) |
 | `_includes/click-gif.html` + `click-gif-assets.html` | Click-to-play demo videos and their script |
 | `assets/css/site.css` | The only stylesheet. Colour tokens at the top |
 | `index.md` | Home: bio, project rows with thumbnails, publications, interests, writing |
@@ -102,6 +102,9 @@ person looks the same everywhere.
 2. Add a `<section class="project" id="...">` to `projects.md` following the existing ones: heading with
    `{#id-title}`, one paragraph, the `click-gif.html` include (with `duration="m:ss"`), the
    `project-meta.html` include, then a short results list. Add it to the `.jump` links at the top.
+   For a live demo behind a password, pass `demo="<email subject>"`: the "Live demo" row ("Available on request")
+   opens an email to you, and you send the link and password to whoever asks. Keep app URLs off the site (Dec 2026): on Modal
+   even the login page runs on the GPU container, so every visit, bots included, wakes it (about $0.33 each).
 3. Add before/after frames to `tools/make_thumbs.py`, run it, then add the row to `index.md`.
    The first poster on the Projects page uses `eager="true"`; the rest stay lazy. Give the new "before"
    thumbnail a short `alt` that says what the picture shows; the hover image keeps `alt=""`.
