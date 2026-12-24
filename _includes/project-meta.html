@@ -11,6 +11,10 @@
     <dt>Code</dt>
     <dd>{% if include.code %}<a href="https://github.com/{{ include.code }}">github.com/{{ include.code }}</a>{% else %}Available on request{% endif %}</dd>
   </div>
+  {% if include.demo %}<div class="facts__row">
+    <dt>Live demo</dt>
+    <dd><a href="mailto:{{ site.owner.email }}?subject={{ include.demo | uri_escape }}">Available on request</a></dd>
+  </div>{% endif %}
   {% if include.more %}<div class="facts__row">
     <dt>More</dt>
     <dd><a href="{{ include.more }}">{{ include.more_label }}</a></dd>

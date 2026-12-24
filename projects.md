@@ -65,7 +65,7 @@ Ask a question about a set of PDF reports, or upload your own PDF. You get the a
 
 {% include click-gif.html video="/assets/visual-doc-qa-demo-v5.mp4" poster="/assets/visual-doc-qa-poster-v5.jpg" alt="Asking questions about WHO and World Bank reports and an uploaded PDF, each answer shown with its cited page and the value marked, then the API docs and the release gate" w="960" h="540" duration="1:37" %}
 
-{% include project-meta.html skills="Document retrieval, Vision-language models, RAG, Model serving, CI/CD" data="WHO Malaysia COVID-19 situation reports, World Bank and DOSM reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
+{% include project-meta.html skills="Document retrieval, Vision-language models, RAG, Model serving, CI/CD" data="WHO Malaysia COVID-19 situation reports, World Bank and DOSM reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" demo="Visual Document QA demo access" %}
 
 ### Results
 
