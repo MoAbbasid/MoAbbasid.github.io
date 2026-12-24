@@ -23,7 +23,7 @@ I'm a graduate research assistant doing a Master's in Information Technology at 
   </li>
   <li>
     <a class="work__item" href="/projects/#visual-document-qa">
-      <span class="work__thumb"><img src="/assets/thumbs/visual-doc-qa.jpg" alt="A question about COVID-19 case numbers typed into the document question-answering app" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/visual-doc-qa-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">58% ViDoRe HR</span></span>
+      <span class="work__thumb"><img src="/assets/thumbs/visual-doc-qa.jpg" alt="A question about the COVID-19 positivity rate in Johor typed into the document question-answering app" width="320" height="192" loading="lazy"><img class="work__after" src="/assets/thumbs/visual-doc-qa-after.jpg" alt="" width="320" height="192" loading="lazy"><span class="work__label">58% ViDoRe HR</span></span>
       <span class="work__text"><span class="work__title">Visual Document QA</span><span class="work__desc">Ask questions of PDFs, answers cited to the page</span></span>
     </a>
   </li>

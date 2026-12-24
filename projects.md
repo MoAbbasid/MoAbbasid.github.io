@@ -61,11 +61,11 @@ On 3,669 held-out KITTI frames, scored once against LiDAR:
 
 ## Visual Document QA {#visual-document-qa-title}
 
-Point it at a folder of PDFs and ask a question. You get the answer, the page it came from, and the answer highlighted on that page. Retrieval works on page images, so tables and charts are found as they appear. Runs locally on two free Kaggle T4 GPUs, with no API key.
+Ask a question about a set of PDF reports, or upload your own PDF. You get the answer, the page it came from, and the value marked on that page. Retrieval works on page images, so tables and charts are found as they appear. Version 2 is a service with a web UI and a REST API on one cloud GPU, with a median answer time of 4.2 s. A new version goes live only when it passes a 30-question evaluation gate in CI/CD, and each question is traced in W&B.
 
-{% include click-gif.html video="/assets/visual-doc-qa-demo-v2.mp4" poster="/assets/visual-doc-qa-poster-v2.jpg" alt="Asking questions about WHO situation reports and an IMF report, each answer shown with its cited page and the value highlighted" w="960" h="567" duration="1:34" %}
+{% include click-gif.html video="/assets/visual-doc-qa-demo-v5.mp4" poster="/assets/visual-doc-qa-poster-v5.jpg" alt="Asking questions about WHO and World Bank reports and an uploaded PDF, each answer shown with its cited page and the value marked, then the API docs and the release gate" w="960" h="540" duration="1:37" %}
 
-{% include project-meta.html skills="Document retrieval, Vision-language models, RAG" data="WHO Malaysia COVID-19 situation reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
+{% include project-meta.html skills="Document retrieval, Vision-language models, RAG, Model serving, CI/CD" data="WHO Malaysia COVID-19 situation reports, World Bank and DOSM reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" %}
 
 ### Results
 

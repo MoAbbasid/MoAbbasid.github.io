@@ -22,8 +22,8 @@ _dl, _dr = round(_dx0 + (_wx0 - _px0) * _dw / _pw), round(_dx0 + (_wx1 - _px0) *
 PAIRS = {
     "measure-one-photo":             ("measure-one-photo-demo.mp4", 27, (_wx0, 93, _wx1, 504)),     # masks + measurements
     "measure-one-photo-after":       ("measure-one-photo-demo.mp4", 27, (_dl, 606, _dr, 1069)),     # its depth map
-    "visual-doc-qa":                 ("visual-doc-qa-demo-v2.mp4", 10, (75, 0, 520, 267)),          # the question + Ask
-    "visual-doc-qa-after":           ("visual-doc-qa-demo-v2.mp4", 16, (300, 30, 900, 390)),        # cited page, answer highlighted
+    "visual-doc-qa":                 ("visual-doc-qa-demo-v5.mp4", 18.3, (6, 100, 462, 374)),       # the question + Ask
+    "visual-doc-qa-after":           ("visual-doc-qa-demo-v5.mp4", 16.5, (30, 150, 770, 594)),      # cited page, answer highlighted
     "roadwork-cone-mapping":         ("roadwork-cone-mapping-demo.mp4", 3.5, (60, 110, 460, 350)),  # cones with boxes and a gap
     "roadwork-cone-mapping-after":   ("roadwork-cone-mapping-demo.mp4", 21, (110, 110, 560, 380)),  # GPS map of cone counts
     "malaysia-seat-analytics":       ("malaysia-seat-analytics-demo.mp4", 15, (242, 188, 670, 445)),# raw constituency table
