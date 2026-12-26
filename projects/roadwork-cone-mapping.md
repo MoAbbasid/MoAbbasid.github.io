@@ -32,6 +32,6 @@ The moving dashes show which way the vehicle travelled. Hover over or tap a dot 
 
 ## About
 
-YOLO26s fine-tuned on ROADWork cone annotations reaches mAP50 0.747 on the validation set. Code, results and the full write-up: [github.com/MoAbbasid/roadwork-cone-mapping](https://github.com/MoAbbasid/roadwork-cone-mapping).
+YOLO26s fine-tuned on ROADWork cone annotations reaches mAP50 0.747 on the validation set. Code is available on request.
 
 Data: ROADWork dataset (Carnegie Mellon University), ODC Attribution License. Map tiles: &copy; OpenStreetMap contributors.

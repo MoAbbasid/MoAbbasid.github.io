@@ -218,12 +218,6 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
   .site-header__inner { display: flex; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
   .site-header__end { display: flex; align-items: center; gap: 1rem; }
   .site-name { white-space: nowrap; font-size: 0.95rem; letter-spacing: 0.04em; }
-  .contact--footer { display: none; }
-@media (max-width: 54rem) {
-  .contact.contact--footer { display: flex; margin-bottom: 1rem; }
-  .is-home .contact--footer { display: none; }
-}
-.site-footer p { margin-left: 0; }
   .side { top: 3.5rem; }
   .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .side { display: none; position: static; }
@@ -248,7 +242,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 /* ---------- lists ---------- */
 
 .index-list { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
-.index-list li { display: grid; grid-template-columns: 14rem 1fr; align-items: baseline; gap: 0.15rem 1.25rem; margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.index-list li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.15rem 1.25rem; margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 @media (max-width: 34rem) { .index-list li { grid-template-columns: 1fr; } }
 .index-list a { font-weight: 600; text-decoration: none; color: var(--ink); }
 .index-list a:hover { color: var(--link); text-decoration: underline; }
@@ -283,6 +277,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 }
 .work__thumb .work__after { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .work__item:hover .work__after, .work__item:focus-visible .work__after { opacity: 1; }
+/* Touch screens can't hover: hidden lazy images are never downloaded */
+@media (hover: none) { .work__thumb .work__after { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .work__after { transition: opacity .3s ease-out; } }
 
 /* Pictures come into focus once as they load, like a lens settling */
@@ -429,4 +425,5 @@ pre { background: var(--chip); padding: 1rem; border-radius: 6px; overflow-x: au
   .is-home .contact--footer { display: none; }
 }
 .site-footer p { margin: 0 0 0 calc(var(--side) + var(--gap)); max-width: var(--measure); }
+@media (max-width: 54rem) { .site-footer p { margin-left: 0; } }
 .site-footer a { color: inherit; }

@@ -53,6 +53,10 @@ h1 .sub { display: block; font-size: 1.05rem; line-height: 1.25; font-weight: 40
 
 details h3 { font: 600 .82rem/1.4 var(--sans); color: var(--ink); margin: .7rem 0 0; }
 
+.home { font: .8rem/1.4 var(--sans); margin: 0 0 .7rem; }
+.home a { color: var(--ink-soft); }
+.home a:hover { color: var(--ink); }
+
 .lede { font-size: .98rem; line-height: 1.5; margin: 0 0 1rem; color: var(--ink-soft); }
 
 .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .3rem 1rem;

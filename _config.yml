@@ -2,7 +2,6 @@
 #  BASIC SITE INFO
 # --------------------------------------------------
 title: Mohamed Abbas Elsayed   # Main site title (appears in browser tab & RSS)
-tagline: Here is personal website of Mohamed Abbas Elsayed. Powered by Jekyll, based on the Minimal Mistakes theme.  # Optional short tagline, used by some layouts
 # headline: Computer Vision Researcher   # optional: shown after your name in the home page <title>
 description: Graduate researcher in applied computer vision. Projects, publications and writing.  # Strongly recommended for SEO & social cards
 
@@ -28,16 +27,6 @@ owner:
   github: MoAbbasid
   linkedin: moabbasid
   medium_username: Moabbasid # your Medium username
-
-  # scholar: https://scholar.google.com/citations?user=8igSoWgAAAAJ
-  # researchgate: https://www.researchgate.net/profile/Hanlin-Cai
-  # zhihu: https://www.zhihu.com/people/chlire
-  # xiaohongshu: 5c27848f0000000005030c6f
-  # bilibili: 594030035
-  # facebook: your_facebook_handle
-  # instagram: your_instagram_handle
-  # lastfm:
-  # tumblr:
 
 
 # --------------------------------------------------

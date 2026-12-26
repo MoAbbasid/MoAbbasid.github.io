@@ -59,10 +59,26 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "headline": "Deep Learning Based Utility Pole Safety Assessment from Visual Data",
-      "url": "https://joiv.org/index.php/joiv/article/view/3039",
-      "author": { "@id": {{ person_id | jsonify }} },
-      "isPartOf": { "@type": "Periodical", "name": "JOIV: International Journal on Informatics Visualization" }
+      "headline": "Deep Learning-based Utility Pole Safety Assessment from Visual Data",
+      "url": "https://doi.org/10.62527/joiv.8.4.3039",
+      "sameAs": "https://joiv.org/index.php/joiv/article/view/3039",
+      "datePublished": "2024-12-31",
+      "pagination": "2370-2379",
+      "author": [
+        { "@id": {{ person_id | jsonify }} },
+        { "@type": "Person", "name": "Noramiza Hashim" },
+        { "@type": "Person", "name": "Abdul Aziz Abdul Rahman" },
+        { "@type": "Person", "name": "Mohamed Alhayek" }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "4",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "8",
+          "isPartOf": { "@type": "Periodical", "name": "JOIV: International Journal on Informatics Visualization" }
+        }
+      }
     }
     {%- endif %}
     {%- assign clean_url = page.url | remove: 'index.html' %}

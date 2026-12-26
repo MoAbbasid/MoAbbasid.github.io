@@ -2,7 +2,8 @@
 layout: page
 permalink: /blogs/index.html
 title: Writing
-lede: Notes and longer write-ups. Most are cross-posted on Medium.
+description: "Notes by Mohamed Abbas Elsayed on building computer vision and AI systems."
+lede: Notes on building AI systems.
 ---
 
 <ul class="index-list">

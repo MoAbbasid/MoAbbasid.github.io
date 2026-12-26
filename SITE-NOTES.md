@@ -30,6 +30,11 @@ Written after the November 2026 redesign. Live at https://moabbasid.github.io (G
 | `docs/` | Design notes and plans (not published) |
 | `robots.txt` | Allows crawling, points to the sitemap |
 
+## Writing style
+
+Plain English, short sentences (about 11 to 14 words on average), one idea each. Say what a project does for the
+person using it first, then the numbers. Explain a term the first time or leave it out.
+
 ## Design decisions
 
 **Layout.** Desktop is anchored to the left edge, not centred: name in capitals top left, the photo column
@@ -98,7 +103,10 @@ person looks the same everywhere.
 ## Adding things
 
 **A project.**
-1. Put the demo video and a poster frame in `assets/` (poster at most ~1344px wide, JPEG quality ~80).
+1. Put the demo video (full size, exported with `-movflags +faststart` so it plays while downloading) and a poster frame in `assets/` (poster at most ~1344px wide, JPEG quality ~80).
+   Then make the two WebP copies the page serves; the JPEG stays as the fallback and share picture:
+   `cwebp -q 80 NAME-poster.jpg -o NAME-poster.webp` and `cwebp -q 78 -resize 800 0 NAME-poster.jpg -o NAME-poster-800.webp`.
+   Pass the poster's real width to `click-gif.html` as `pw="1344"`.
 2. Add a `<section class="project" id="...">` to `projects.md` following the existing ones: heading with
    `{#id-title}`, one paragraph, the `click-gif.html` include (with `duration="m:ss"`), the
    `project-meta.html` include, then a short results list. Add it to the `.jump` links at the top.
@@ -106,9 +114,11 @@ person looks the same everywhere.
    opens an email to you, and you send the link and password to whoever asks. Keep app URLs off the site (Dec 2026): on Modal
    even the login page runs on the GPU container, so every visit, bots included, wakes it (about $0.33 each).
 3. Add before/after frames to `tools/make_thumbs.py`, run it, then add the row to `index.md`.
-   The first poster on the Projects page uses `eager="true"`; the rest stay lazy. Give the new "before"
+   Posters stay lazy except the first project's (`eager="true"`). Give the new "before"
    thumbnail a short `alt` that says what the picture shows; the hover image keeps `alt=""`.
+   The thesis work gets no project entry, photos or results (Dec 2026): mention it only as the thesis, publications and job.
 4. Add the project to `_data/projects.yml` (name, one-line description, code link if public).
+   Only link a repo that is public (Dec 2026: the RoadWork Cone Mapping link was a 404 because the repo is private).
    Descriptions say what it does and its headline result, never how it is built: method write-ups
    are for blog posts.
 
@@ -126,6 +136,8 @@ for their own share picture; otherwise `images/og-card.jpg` is used. Structured 
 
 ## Performance
 
+Touch screens don't download the hover thumbnails, and phones get 800px WebP posters.
+
 Checked with the `design-taste-frontend` skill's `perf.mjs`: no layout shift (0.001), home ~170 KB,
 Projects ~566 KB, no blocking scripts. Keep thumbnails at 320px and the photo at 320px. The pinned
 project links are a single line at every width on purpose: when they wrapped, the font swap made the page
@@ -139,6 +151,9 @@ installed to the user gem folder (removed afterwards to save space). To set it u
 ```bash
 gem install --user-install --no-document ffi:1.15.5 i18n:1.8.11 public_suffix:4.0.7 addressable:2.8.1 rouge:3.30.0 kramdown:2.4.0 kramdown-parser-gfm webrick jekyll:3.10.0
 ```
+
+Dec 2026: this command stops before Jekyll itself, because its `listen` dependency now pulls an `ffi` that needs Ruby 3.
+Use a newer Ruby (see below), or unpack the missing gems by hand (`listen` 3.7.1, `rb-inotify` 0.10.1).
 
 Build without Bundler and without plugins (they are only needed on GitHub Pages), then serve the folder:
 
@@ -162,8 +177,7 @@ avoids these workarounds.
 
 ## Open ideas
 
-- Add the CV PDF and a status line (hooks already in place).
-- Publication year/volume for the paper in `schema.html` (the journal site blocked automated lookup).
+- Add the CV PDF (hook already in place). Use a version without phone numbers and home address.
 - Projects page title stays generic on purpose until projects are split into sections.
 - Google Scholar or ORCID link next to publications.
 - Fill or drop Awards/Hobbies (removed for now; recoverable from git history).

@@ -2,37 +2,37 @@
 layout: page
 permalink: /projects/index.html
 title: Projects
-description: "Computer vision projects with demos: tree crown mapping from aerial images, metric distances from one photo, visual document QA, and dashcam cone mapping."
-lede: Each project has a short demo. Tap or click a video to play it, and again to stop. The corner button plays it full screen.
+description: "Computer vision projects: tree crown mapping from aerial images, distances from one photo, document QA and cone mapping."
+lede: Each project has a short demo video. Tap or click it to play or pause, or use the corner button for full screen.
 ---
 
 {% include click-gif-assets.html %}
 
 <nav class="jump" aria-label="Projects on this page">
-  <a href="#tree-crown-atlas">TreeCrownAtlas</a>
-  <a href="#measure-from-one-photo">Measure from One Photo</a>
-  <a href="#visual-document-qa">Visual Document QA</a>
-  <a href="#roadwork-cone-mapping">RoadWork Cone Mapping</a>
-  <a href="#malaysia-seat-analytics">Malaysia Seat Analytics</a>
+  <a href="#tree-crown-atlas">Tree Crowns</a>
+  <a href="#measure-from-one-photo">One Photo</a>
+  <a href="#visual-document-qa">Document QA</a>
+  <a href="#roadwork-cone-mapping">Cone Mapping</a>
+  <a href="#malaysia-seat-analytics">Seat Analytics</a>
 </nav>
 
 <section class="project" id="tree-crown-atlas" markdown="1">
 
 ## TreeCrownAtlas {#tree-crown-atlas-title}
 
-TreeCrownAtlas finds each tree in public aerial images and draws the outline of its crown. LiDAR data gives the height and the width of each tree. An interactive map shows 219,363 trees in two US forests: Harvard Forest (Massachusetts) and Wind River (Washington). Click a tree to see its data.
+TreeCrownAtlas finds each tree in public aerial images and outlines its crown. Laser scans from the air (LiDAR) add the height. The interactive map covers 219,363 trees in two US forests, Harvard Forest in Massachusetts and Wind River in Washington. Click any tree to see its height and size.
 
-{% include click-gif.html video="/assets/tree-crown-atlas-demo.mp4" poster="/assets/tree-crown-atlas-poster.jpg" alt="Aerial view of a forest. Tree crown outlines appear, coloured by height. Single trees show their height and crown size." w="960" h="540" eager="true" duration="0:56" %}
+{% include click-gif.html video="/assets/tree-crown-atlas-demo.mp4" poster="/assets/tree-crown-atlas-poster.jpg" pw="1344" alt="Aerial view of a forest. Tree crown outlines appear, coloured by height. Single trees show their height and crown size." w="960" h="540" eager="true" duration="0:56" %}
 
 {% include project-meta.html skills="Aerial object detection, Segmentation, LiDAR, Web mapping" data="NEON aerial images and LiDAR, NeonTreeEvaluation, NEON hand-drawn crowns (all CC BY 4.0)" more="/tree-crown-atlas/" more_label="Open the TreeCrownAtlas map" %}
 
 ### Results
 
-On held-out NEON test plots, scored once:
+On test plots kept aside until the end and scored once:
 
-* Finds trees with an F1 score of 0.768 on 154 NeonTreeEvaluation plots at 21 sites. DeepForest, the standard open-source tree detector, gets 0.728.
-* Crown outlines match 2,023 hand-drawn crowns on 38 plots with an F1 score of 0.752 at IoU 0.6. DeepForest gets 0.629.
-* All settings come from separate development plots, before the final run.
+* Finding trees: F1 score 0.768 on 154 plots at 21 sites. DeepForest, the standard open-source tree detector, gets 0.728.
+* Outlining crowns: F1 score 0.752 against 2,023 hand-drawn crowns on 38 plots (IoU 0.6). DeepForest gets 0.629.
+* All settings were chosen on separate development plots before the final run.
 
 </section>
 
@@ -40,20 +40,20 @@ On held-out NEON test plots, scored once:
 
 ## Measure from One Photo {#measure-from-one-photo-title}
 
-Give it one ordinary photo. It returns a metric depth map, a rotatable 3D point cloud, the distance to every car, person and cyclist, and the real distance between any two points you click. No calibration or camera details needed: the model predicts the focal length from the image.
+Give it one ordinary photo and it tells you how far away each car, person and cyclist is. Click any two points to get the real distance between them, or turn the scene around in 3D. You don't need to know anything about the camera, because the model estimates the focal length from the photo.
 
-{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" duration="1:28" %}
+{% include click-gif.html video="/assets/measure-one-photo-demo.mp4" poster="/assets/measure-one-photo-poster.jpg" pw="1344" alt="One street photo turned into distance labels on cars and people, a click-to-measure line, and a rotatable 3D point cloud" w="960" h="570" duration="1:28" %}
 
 {% include project-meta.html skills="Monocular depth estimation, Instance segmentation, 3D point clouds" data="KITTI 3D object benchmark, with Velodyne LiDAR as ground truth" %}
 
 ### Results
 
-On 3,669 held-out KITTI frames, scored once against LiDAR:
+On 3,669 street photos from the KITTI benchmark, kept aside and scored once against LiDAR:
 
-* Distance to each detected object is within 6.4% of LiDAR on average (median 4.5%, mean error 1.8 m); 81.5% of objects are within 10%.
-* Finds 84.5% of the 19,067 labelled vehicles, pedestrians and cyclists, and 89% of cars.
-* Distance between two objects has a median error of 8.0%.
-* KITTI was not in the depth model's training data. Every setting was chosen on 100 separate development frames before the final run.
+* The distance to an object is off by 6.4% on average (median 4.5%, mean error 1.8 m), and 81.5% of objects are within 10%.
+* The distance between two objects has a median error of 8.0%.
+* It finds 84.5% of the 19,067 labelled vehicles, pedestrians and cyclists, and 89% of cars.
+* The depth model was not trained on KITTI. All settings were chosen on 100 separate development frames before the final run.
 
 </section>
 
@@ -61,19 +61,21 @@ On 3,669 held-out KITTI frames, scored once against LiDAR:
 
 ## Visual Document QA {#visual-document-qa-title}
 
-Ask a question about a set of PDF reports, or upload your own PDF. You get the answer, the page it came from, and the value marked on that page. Retrieval works on page images, so tables and charts are found as they appear. Version 2 is a service with a web UI and a REST API on one cloud GPU, with a median answer time of 4.2 s. A new version goes live only when it passes a 30-question evaluation gate in CI/CD, and each question is traced in W&B.
+Ask a question about a set of PDF reports, or upload your own. You get the answer, the page it came from and the value marked on that page. It searches images of the pages, so it can find answers in tables and charts as well as text.
 
-{% include click-gif.html video="/assets/visual-doc-qa-demo-v5.mp4" poster="/assets/visual-doc-qa-poster-v5.jpg" alt="Asking questions about WHO and World Bank reports and an uploaded PDF, each answer shown with its cited page and the value marked, then the API docs and the release gate" w="960" h="540" duration="1:37" %}
+It runs as a web app and a REST API on one cloud GPU, and the median answer takes 4.2 s. Every new version must pass a 30-question test before it goes live.
+
+{% include click-gif.html video="/assets/visual-doc-qa-demo-v5.mp4" poster="/assets/visual-doc-qa-poster-v5.jpg" pw="1280" alt="Asking questions about WHO and World Bank reports and an uploaded PDF, each answer shown with its cited page and the value marked, then the API docs and the release gate" w="960" h="540" duration="1:37" %}
 
 {% include project-meta.html skills="Document retrieval, Vision-language models, RAG, Model serving, CI/CD" data="WHO Malaysia COVID-19 situation reports, World Bank and DOSM reports, ViDoRe V3" code="MoAbbasid/visual-doc-qa" demo="Visual Document QA demo access" %}
 
 ### Results
 
-Test questions held out and scored once:
+On test questions kept aside and scored once:
 
-* ViDoRe V3 (human-written reference answers): 58% correct on HR (223 questions) and 62.5% on Finance-EN (216). The ViDoRe V3 paper reports 61–66% (HR) and 59.5–67.3% (Finance-EN) for Qwen3-VL-235B, GPT-5.2 and Gemini 3 Pro.
-* 76% exact numeric match on 50 questions over 31 WHO situation reports (155 pages of narrative and tables).
-* Page retrieval nDCG@10 of 68.0 (HR) and 72.1 (Finance-EN), reproducing EVIE's published result within a point.
+* On the ViDoRe V3 benchmark, 58% of answers are correct on HR reports (223 questions) and 62.5% on financial reports (Finance-EN, 216 questions). The benchmark's paper reports 61 to 66% and 59.5 to 67.3% for Qwen3-VL-235B, GPT-5.2 and Gemini 3 Pro.
+* On 50 questions about 31 WHO situation reports (155 pages), 76% of answers match the exact number.
+* Finding the right pages: EVIE scores 68.0 on HR and 72.1 on Finance-EN (nDCG@10, where 100 means the best pages always come first).
 
 </section>
 
@@ -81,17 +83,17 @@ Test questions held out and scored once:
 
 ## RoadWork Cone Mapping {#roadwork-cone-mapping-title}
 
-Detects traffic cones on dashcam frames from the CMU ROADWork dataset, estimates relative gaps between neighbouring cones, and maps cone counts along a GPS route in Los Angeles.
+Finds traffic cones in dashcam frames from the CMU ROADWork dataset and estimates the gaps between neighbouring cones. It then maps the cone counts along a GPS route in Los Angeles.
 
-{% include click-gif.html video="/assets/roadwork-cone-mapping-demo.mp4" poster="/assets/roadwork-cone-mapping-poster.jpg" alt="Walkthrough of RoadWork Cone Mapping: detected cones with relative gaps, then a Los Angeles route map" w="720" h="422" duration="0:25" %}
+{% include click-gif.html video="/assets/roadwork-cone-mapping-demo.mp4" poster="/assets/roadwork-cone-mapping-poster.jpg" pw="880" alt="Walkthrough of RoadWork Cone Mapping: detected cones with relative gaps, then a Los Angeles route map" w="720" h="422" duration="0:25" %}
 
-{% include project-meta.html skills="Object detection, Model fine-tuning, GPS mapping" data="CMU ROADWork (ODC-Attribution)" code="MoAbbasid/roadwork-cone-mapping" more="/projects/roadwork-cone-mapping/" more_label="Interactive route maps" %}
+{% include project-meta.html skills="Object detection, Model fine-tuning, GPS mapping" data="CMU ROADWork (ODC-Attribution)" more="/projects/roadwork-cone-mapping/" more_label="Interactive route maps" %}
 
 ### Results
 
-* YOLO26s fine-tuned for 50 epochs reaches mAP50 0.747 (precision 0.804, recall 0.717) on 5,396 validation cones.
-* Gaps are scaled from cone height assuming a 28 in cone, so they are relative, not calibrated distances.
-* On a 30-frame stretch of Los Angeles, 63 cones were detected and mapped in capture order.
+* The fine-tuned YOLO26s detector reaches mAP50 0.747 on 5,396 validation cones (precision 0.804, recall 0.717).
+* Gaps are estimates: they assume every cone is 28 inches (71 cm) tall.
+* The map shows 63 cones detected in 30 frames from one Los Angeles video.
 
 </section>
 
@@ -99,17 +101,17 @@ Detects traffic cones on dashcam frames from the CMU ROADWork dataset, estimates
 
 ## Malaysia Seat Analytics {#malaysia-seat-analytics-title}
 
-A Streamlit dashboard joining open socio-economic data with GE-14 and GE-15 election results across all 222 Malaysian parliamentary constituencies.
+A dashboard that puts income, poverty and population data next to the results of Malaysia's last two general elections (GE-14 and GE-15), for all 222 parliamentary seats.
 
-{% include click-gif.html video="/assets/malaysia-seat-analytics-demo.mp4" poster="/assets/malaysia-seat-analytics-poster.jpg" alt="Walkthrough of the Malaysia Seat Analytics dashboard" w="880" h="519" duration="0:50" %}
+{% include click-gif.html video="/assets/malaysia-seat-analytics-demo.mp4" poster="/assets/malaysia-seat-analytics-poster.jpg" pw="880" alt="Walkthrough of the Malaysia Seat Analytics dashboard" w="880" h="519" duration="0:50" %}
 
 {% include project-meta.html skills="Data analysis, Data joining, Interactive dashboards" data="DOSM and ElectionData.MY open data" %}
 
 ### What the data shows
 
-* The median seat has a median household income of RM 5,350 a month, ranging from RM 2,851 (Kota Marudu, Sabah) to RM 15,867 (Segambut, Kuala Lumpur).
-* 117 of 222 seats (52.7%) changed winning coalition between GE-14 and GE-15.
-* Income and poverty are strongly negatively correlated at seat level (r = −0.64).
+* 117 of the 222 seats (52.7%) were won by a different coalition in GE-15 than in GE-14.
+* Median household income ranges from RM 2,851 a month in Kota Marudu, Sabah, to RM 15,867 in Segambut, Kuala Lumpur. The middle seat is at RM 5,350.
+* Seats with higher incomes tend to have less poverty (r = −0.64).
 
 </section>
 

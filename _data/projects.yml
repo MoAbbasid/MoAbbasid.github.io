@@ -15,7 +15,6 @@
 - id: roadwork-cone-mapping
   name: RoadWork Cone Mapping
   description: Traffic cones detected on dashcam frames and mapped along a GPS route, reaching mAP50 0.747 on the ROADWork validation set.
-  code: https://github.com/MoAbbasid/roadwork-cone-mapping
   page: /projects/roadwork-cone-mapping/
 - id: malaysia-seat-analytics
   name: Malaysia Seat Analytics
